@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Работодателям — СтажЧестно</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-zinc-950 text-zinc-100 font-sans min-h-screen flex flex-col">
+
+    <!-- Верхняя шапка -->
+    <header class="bg-zinc-900 border-b border-zinc-800 sticky top-0 z-50">
+        <div class="full-fluid h-16 flex justify-between items-center">
+            <div class="flex items-center space-x-8">
+                <a href="index.html" class="logo-link flex items-center space-x-2.5">
+                    <div class="logo-box">
+                        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0112 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 011.043-3.296 3.746 3.746 0 013.296-1.043A3.746 3.746 0 0112 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 013.296 1.043 3.746 3.746 0 011.043 3.296A3.745 3.745 0 0121 12z" />
+                        </svg>
+                    </div>
+                    <span class="text-xl font-extrabold tracking-tight text-zinc-200 logo-part-1">
+                        Стаж<span class="text-sky-400 logo-part-2">Честно</span>
+                    </span>
+                </a>
+
+                <nav class="hidden md:flex space-x-6 text-sm font-medium">
+                    <a href="index.html" class="nav-link-sky">Стажировки</a>
+                    <a href="cabinet.html" class="nav-link-sky">Кабинет студента</a>
+                    <a href="company.html" class="text-orange-400 font-semibold">Работодателям</a>
+                    <a href="moderator.html" class="nav-link-orange">Модерация</a>
+                </nav>
+            </div>
+
+            <div class="flex items-center space-x-3">
+                <a href="company.html" class="hidden sm:inline-block btn-ghost-sky px-3.5 py-2 rounded-xl text-sm font-medium">
+                    Разместить стажировку
+                </a>
+                <a href="auth.html" class="btn-ghost-orange px-4 py-2 rounded-xl text-sm font-medium">
+                    Войти
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Основной контент -->
+    <main class="full-fluid py-8 flex-1">
+        <div style="margin-bottom: 24px;">
+            <h1 class="text-2xl md:text-3xl font-bold text-white" style="margin-bottom: 6px;">Кабинет работодателя</h1>
+            <p class="text-sm text-zinc-400">Публикуйте оплачиваемые стажировки и находите мотивированных студентов без лишнего шума</p>
+        </div>
+
+        <div class="page-grid-2">
+            <!-- Левая колонка: правила и список размещенных стажировок -->
+            <div class="stack-col">
+                <!-- Правила модерации -->
+                <section class="panel-card">
+                    <h2 class="text-lg font-bold text-white" style="margin-bottom: 14px;">Правила публикации на «СтажЧестно»</h2>
+                    <div class="stack-sm text-sm text-zinc-400">
+                        <div style="display: flex; align-items: flex-start; gap: 10px;">
+                            <span class="text-orange-400 font-bold">1.</span>
+                            <span><strong class="text-zinc-200">Обязательная оплата:</strong> укажите точную ставку или вилку. Неоплачиваемые стажировки отклоняются модератором.</span>
+                        </div>
+                        <div style="display: flex; align-items: flex-start; gap: 10px;">
+                            <span class="text-sky-400 font-bold">2.</span>
+                            <span><strong class="text-zinc-200">Профильные задачи:</strong> опишите, чему научится студент. Задачи формата «перекладывание бумаг» не допускаются.</span>
+                        </div>
+                        <div style="display: flex; align-items: flex-start; gap: 10px;">
+                            <span class="text-orange-400 font-bold">3.</span>
+                            <span><strong class="text-zinc-200">Наличие наставника:</strong> у стажера должен быть закрепленный куратор от компании.</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Список стажировок компании -->
+                <section class="panel-card">
+                    <div class="row-between" style="margin-bottom: 20px;">
+                        <h2 class="text-lg font-bold text-white">Ваши стажировки</h2>
+                        <span id="companyVacCount" class="text-xs text-zinc-400">Всего: 2</span>
+                    </div>
+
+                    <div id="companyVacanciesList" class="stack-sm">
+                        <div class="sub-card">
+                            <div class="row-between" style="margin-bottom: 8px;">
+                                <span class="text-base font-bold text-zinc-100">Junior Frontend-разработчик (стажер)</span>
+                                <span class="status-published">Опубликовано</span>
+                            </div>
+                            <p class="text-xs text-zinc-400" style="margin-bottom: 10px;">Т-Банк Образование • IT • Удаленно • <span class="text-orange-400 font-semibold">45 000 ₽ / мес</span></p>
+                            <p class="text-xs text-zinc-500">Наставник: Алексей Смирнов, Senior Frontend</p>
+                        </div>
+
+                        <div class="sub-card">
+                            <div class="row-between" style="margin-bottom: 8px;">
+                                <span class="text-base font-bold text-zinc-100">Стажер-аналитик данных (SQL / Python)</span>
+                                <span class="status-pending">На модерации</span>
+                            </div>
+                            <p class="text-xs text-zinc-400" style="margin-bottom: 10px;">Т-Банк Образование • Аналитика • Гибрид • <span class="text-orange-400 font-semibold">50 000 ₽ / мес</span></p>
+                            <p class="text-xs text-zinc-500">Наставник: Дмитрий Козлов, Lead Analyst</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Правая колонка: форма создания стажировки -->
+            <aside class="panel-card">
+                <form id="createVacancyForm" onsubmit="submitNewVacancy(event)" class="form-stack">
+                    <div>
+                        <h2 class="text-lg font-bold text-white" style="margin-bottom: 4px;">Разместить стажировку</h2>
+                        <p class="text-xs text-zinc-500">Вакансия появится в каталоге сразу после проверки модератором</p>
+                    </div>
+
+                    <div class="field-group">
+                        <label class="text-xs text-zinc-400">Название компании *</label>
+                        <input id="compName" type="text" required placeholder="Например, Т-Банк Образование" class="form-field">
+                    </div>
+
+                    <div class="field-group">
+                        <label class="text-xs text-zinc-400">Должность стажера *</label>
+                        <input id="compTitle" type="text" required placeholder="Например, Junior Frontend-разработчик" class="form-field">
+                    </div>
+
+                    <div class="field-group">
+                        <label class="text-xs text-zinc-400">Направление *</label>
+                        <select id="compCategory" class="form-field cursor-pointer">
+                            <option value="IT">IT и разработка</option>
+                            <option value="Аналитика">Аналитика</option>
+                            <option value="Маркетинг">Маркетинг</option>
+                            <option value="Дизайн">Дизайн</option>
+                        </select>
+                    </div>
+
+                    <div class="field-group">
+                        <label class="text-xs text-zinc-400">Формат работы *</label>
+                        <select id="compFormat" class="form-field cursor-pointer">
+                            <option value="Удаленно">Удаленно</option>
+                            <option value="Гибрид">Гибрид</option>
+                            <option value="Офис">В офисе</option>
+                        </select>
+                    </div>
+
+                    <div class="field-group">
+                        <label class="text-xs text-zinc-400">Оплата в месяц *</label>
+                        <input id="compSalary" type="text" required placeholder="Например, 45 000 ₽ / мес" class="form-field">
+                    </div>
+
+                    <div class="field-group">
+                        <label class="text-xs text-zinc-400">Наставник (ФИО и должность) *</label>
+                        <input id="compMentor" type="text" required placeholder="Например, Алексей Смирнов, Senior Frontend" class="form-field">
+                    </div>
+
+                    <div class="field-group">
+                        <label class="text-xs text-zinc-400">Задачи и программа обучения *</label>
+                        <textarea id="compTasks" rows="3" required placeholder="Опишите реальные задачи, с которыми будет работать студент..." class="form-field"></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-ghost-orange w-full py-3 rounded-xl text-sm font-semibold cursor-pointer" style="margin-top: 6px;">
+                        Отправить на модерацию
+                    </button>
+                </form>
+            </aside>
+        </div>
+    </main>
+
+    <!-- Уведомление -->
+    <div id="toast" class="hidden fixed bottom-5 right-5 bg-zinc-900 text-zinc-200 px-6 py-3.5 rounded-xl shadow-2xl font-medium z-50 border border-zinc-700 border-l-4 border-l-orange-500"></div>
+
+    <script>
+        let companyCount = 2;
+
+        function submitNewVacancy(event) {
+            event.preventDefault();
+
+            const name = document.getElementById("compName").value;
+            const title = document.getElementById("compTitle").value;
+            const category = document.getElementById("compCategory").value;
+            const format = document.getElementById("compFormat").value;
+            const salary = document.getElementById("compSalary").value;
+            const mentor = document.getElementById("compMentor").value;
+
+            const list = document.getElementById("companyVacanciesList");
+            const cardHTML = `
+                <div class="sub-card">
+                    <div class="row-between" style="margin-bottom: 8px;">
+                        <span class="text-base font-bold text-zinc-100">${title}</span>
+                        <span class="status-pending">На модерации</span>
+                    </div>
+                    <p class="text-xs text-zinc-400" style="margin-bottom: 10px;">${name} • ${category} • ${format} • <span class="text-orange-400 font-semibold">${salary}</span></p>
+                    <p class="text-xs text-zinc-500">Наставник: ${mentor}</p>
+                </div>
+            `;
+
+            list.insertAdjacentHTML("afterbegin", cardHTML);
+            companyCount++;
+            document.getElementById("companyVacCount").textContent = `Всего: ${companyCount}`;
+
+            const toast = document.getElementById("toast");
+            toast.textContent = `Стажировка «${title}» отправлена на проверку!`;
+            toast.classList.remove("hidden");
+            event.target.reset();
+            setTimeout(() => toast.classList.add("hidden"), 4000);
+        }
+    </script>
+</body>
+</html>

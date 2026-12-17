@@ -5,210 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>СтажЧестно — оплачиваемые стажировки без опыта</title>
     <link rel="stylesheet" href="style.css">
-    <style>
-        * {
-            box-sizing: border-box;
-        }
-
-        /* На всю ширину без пустых полей по бокам */
-        .full-fluid {
-            width: 100%;
-            max-width: 100%;
-            padding-left: 32px;
-            padding-right: 32px;
-        }
-        @media (max-width: 640px) {
-            .full-fluid {
-                padding-left: 16px;
-                padding-right: 16px;
-            }
-        }
-
-        /* Минималистичное лого */
-        .logo-box {
-            width: 38px;
-            height: 38px;
-            border-radius: 12px;
-            background-color: #09090b;
-            border: 1px solid #27272a;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #fb923c;
-            transition: all 0.2s ease;
-        }
-        .logo-link:hover .logo-box {
-            border-color: rgba(249, 115, 22, 0.6);
-            color: #38bdf8;
-        }
-        .logo-link:hover .logo-part-1 { color: #ffffff; }
-        .logo-link:hover .logo-part-2 { color: #fb923c; }
-
-        /* Ссылки в шапке */
-        .nav-link-sky { color: #a1a1aa; transition: color 0.2s ease; }
-        .nav-link-sky:hover { color: #38bdf8; }
-        .nav-link-orange { color: #a1a1aa; transition: color 0.2s ease; }
-        .nav-link-orange:hover { color: #fb923c; }
-
-        /* Кнопки в цвет фона с подсветкой при наведении */
-        .btn-ghost-orange {
-            background-color: #18181b;
-            border: 1px solid #27272a;
-            color: #a1a1aa;
-            transition: all 0.2s ease;
-        }
-        .btn-ghost-orange:hover {
-            background-color: #27272a;
-            border-color: rgba(249, 115, 22, 0.55);
-            color: #fb923c;
-        }
-
-        .btn-ghost-sky {
-            background-color: #18181b;
-            border: 1px solid #27272a;
-            color: #a1a1aa;
-            transition: all 0.2s ease;
-        }
-        .btn-ghost-sky:hover {
-            background-color: #27272a;
-            border-color: rgba(56, 189, 248, 0.55);
-            color: #38bdf8;
-        }
-
-        /* Заголовок над карточками + четкий отступ от кнопки фильтров */
-        .catalog-header {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: center;
-            gap: 16px;
-            margin-bottom: 24px;
-        }
-        .catalog-title-group {
-            display: flex;
-            align-items: center;
-            gap: 18px;
-        }
-        .filter-toggle-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 9px 16px;
-            border-radius: 12px;
-            font-size: 14px;
-            font-weight: 500;
-            cursor: pointer;
-            flex-shrink: 0;
-        }
-
-        /* Затемнение фона при открытии фильтров */
-        .filter-backdrop {
-            position: fixed;
-            inset: 0;
-            background-color: rgba(0, 0, 0, 0.6);
-            backdrop-filter: blur(2px);
-            z-index: 30;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.25s ease;
-        }
-        .filter-backdrop.open {
-            opacity: 1;
-            pointer-events: auto;
-        }
-
-        /* Выдвижная панель фильтров: верх с фильтрами + низ с плашкой */
-        .filter-drawer {
-            position: fixed;
-            top: 64px;
-            left: 0;
-            bottom: 0;
-            width: 320px;
-            max-width: 85vw;
-            background-color: #18181b;
-            border-right: 1px solid #27272a;
-            padding: 24px;
-            z-index: 40;
-            transform: translateX(-100%);
-            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            overflow-y: auto;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            gap: 24px;
-        }
-        .filter-drawer.open {
-            transform: translateX(0);
-        }
-
-        .filter-header-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 20px;
-        }
-        .filter-list {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            font-size: 14px;
-        }
-        .filter-item {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            cursor: pointer;
-        }
-
-        /* Плашка «Стандарт СтажЧестно» в самом низу с нормальными внутренними отступами */
-        .standard-box {
-            background-color: #09090b;
-            border: 1px solid #27272a;
-            border-radius: 14px;
-            padding: 16px 18px;
-            margin-top: auto;
-        }
-        .standard-box-header {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            margin-bottom: 8px;
-        }
-        .standard-box-text {
-            font-size: 12px;
-            color: #a1a1aa;
-            line-height: 1.5;
-            padding-left: 2px;
-        }
-
-        /* Карточки стажировок */
-        .internship-card {
-            background-color: #18181b;
-            padding: 28px;
-            border-radius: 16px;
-            border: 1px solid #27272a;
-            transition: border-color 0.2s ease;
-            width: 100%;
-        }
-        .internship-card:hover {
-            border-color: rgba(56, 189, 248, 0.45);
-        }
-        .card-title-link {
-            font-size: 22px;
-            font-weight: 700;
-            color: #f4f4f5;
-            transition: color 0.2s ease;
-        }
-        .card-title-link:hover {
-            color: #38bdf8;
-        }
-        .card-salary {
-            font-size: 20px;
-            font-weight: 800;
-            color: #fb923c;
-            margin-top: 4px;
-        }
-    </style>
 </head>
 <body class="bg-zinc-950 text-zinc-100 font-sans min-h-screen flex flex-col">
 
@@ -246,7 +42,7 @@
         </div>
     </header>
 
-    <!-- Строка поиска на всю ширину -->
+    <!-- Строка поиска -->
     <section class="bg-zinc-900/60 border-b border-zinc-800 py-6">
         <div class="full-fluid">
             <div class="flex flex-col md:flex-row gap-3">
@@ -279,7 +75,6 @@
 
     <!-- Выдвижная панель фильтров слева -->
     <aside id="filterDrawer" class="filter-drawer">
-        <!-- Верхняя часть: сами фильтры -->
         <div>
             <div class="filter-header-row">
                 <h3 class="font-bold text-base text-zinc-100">Фильтры</h3>
@@ -307,7 +102,6 @@
             </div>
         </div>
 
-        <!-- Нижняя часть: плашка «Стандарт СтажЧестно» в самом низу -->
         <div class="standard-box">
             <div class="standard-box-header">
                 <svg class="w-4 h-4 text-sky-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -319,7 +113,7 @@
         </div>
     </aside>
 
-    <!-- Основной контент на всю ширину -->
+    <!-- Основной контент -->
     <main class="full-fluid py-8 flex-1">
         <div class="catalog-header">
             <div class="catalog-title-group">
@@ -334,15 +128,14 @@
             <span id="countLabel" class="text-sm font-medium text-zinc-400">Загрузка...</span>
         </div>
 
-        <!-- Список карточек -->
         <div id="internshipsGrid" class="w-full space-y-5">
-            <div class="bg-zinc-900 p-10 rounded-2xl border border-zinc-800 text-center text-zinc-500">
+            <div class="panel-card text-center text-zinc-500">
                 Загружаем проверенные стажировки...
             </div>
         </div>
     </main>
 
-    <!-- Всплывающее уведомление -->
+    <!-- Уведомление -->
     <div id="toast" class="hidden fixed bottom-5 right-5 bg-zinc-900 text-zinc-200 px-6 py-3.5 rounded-xl shadow-2xl font-medium z-50 border border-zinc-700 border-l-4 border-l-orange-500"></div>
 
     <script>

@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Стажировка — СтажЧестно</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-zinc-950 text-zinc-100 font-sans min-h-screen flex flex-col">
+
+    <!-- Верхняя шапка -->
+    <header class="bg-zinc-900 border-b border-zinc-800 sticky top-0 z-50">
+        <div class="full-fluid h-16 flex justify-between items-center">
+            <div class="flex items-center space-x-8">
+                <a href="index.html" class="logo-link flex items-center space-x-2.5">
+                    <div class="logo-box">
+                        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0112 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 011.043-3.296 3.746 3.746 0 013.296-1.043A3.746 3.746 0 0112 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 013.296 1.043 3.746 3.746 0 011.043 3.296A3.745 3.745 0 0121 12z" />
+                        </svg>
+                    </div>
+                    <span class="text-xl font-extrabold tracking-tight text-zinc-200 logo-part-1">
+                        Стаж<span class="text-sky-400 logo-part-2">Честно</span>
+                    </span>
+                </a>
+
+                <nav class="hidden md:flex space-x-6 text-sm font-medium">
+                    <a href="index.html" class="text-orange-400 font-semibold">Стажировки</a>
+                    <a href="cabinet.html" class="nav-link-sky">Кабинет студента</a>
+                    <a href="company.html" class="nav-link-sky">Работодателям</a>
+                    <a href="moderator.html" class="nav-link-orange">Модерация</a>
+                </nav>
+            </div>
+
+            <div class="flex items-center space-x-3">
+                <a href="company.html" class="hidden sm:inline-block btn-ghost-sky px-3.5 py-2 rounded-xl text-sm font-medium">
+                    Разместить стажировку
+                </a>
+                <a href="auth.html" class="btn-ghost-orange px-4 py-2 rounded-xl text-sm font-medium">
+                    Войти
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Основной контент -->
+    <main class="full-fluid py-8 flex-1">
+        <div style="margin-bottom: 24px;">
+            <a href="index.html" class="btn-ghost-sky" style="display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 12px; font-size: 14px; font-weight: 500;">
+                <span>←</span>
+                <span>Назад к списку стажировок</span>
+            </a>
+        </div>
+
+        <div class="page-grid-2">
+            <!-- Левая колонка -->
+            <div class="stack-col">
+                <section class="panel-card">
+                    <div class="row-between mb-5">
+                        <div class="badges-group">
+                            <span id="vacCategory" class="tag-pill">IT</span>
+                            <span id="vacFormat" class="tag-pill">Удаленно</span>
+                            <span class="tag-pill">Без коммерческого опыта</span>
+                        </div>
+
+                        <div class="badges-group">
+                            <span class="inline-flex items-center gap-1 bg-zinc-950 text-sky-400 text-xs font-semibold px-3 py-1 rounded-full border border-zinc-800">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
+                                Проверено
+                            </span>
+                            <span id="vacRating" class="inline-flex items-center gap-1 bg-zinc-950 text-orange-400 text-xs font-bold px-2.5 py-1 rounded-full border border-zinc-800">
+                                ★ 4.9
+                            </span>
+                        </div>
+                    </div>
+
+                    <h1 id="vacTitle" class="text-2xl md:text-3xl font-bold text-white mb-2">Junior Frontend-разработчик (стажер)</h1>
+                    <p id="vacCompany" class="text-base font-semibold text-sky-400">Т-Банк Образование</p>
+
+                    <hr class="divider-line">
+
+                    <div class="stack-col">
+                        <div>
+                            <h2 class="text-lg font-bold text-zinc-100 mb-2">Чем предстоит заниматься</h2>
+                            <p id="vacTasks" class="text-sm text-zinc-400 leading-relaxed">
+                                Верстка интерфейсов личного кабинета на HTML/CSS, работа с наставником, участие в командных созвонах и исправление багов на реальном продукте без бессмысленной рутины.
+                            </p>
+                        </div>
+
+                        <div>
+                            <h2 class="text-lg font-bold text-zinc-100 mb-3">Гарантии стажировки</h2>
+                            <ul class="stack-sm text-sm text-zinc-400">
+                                <li class="flex items-start gap-2.5">
+                                    <span class="text-orange-400 font-bold">•</span>
+                                    <span>Фиксированная ежемесячная оплата с первого дня.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span class="text-sky-400 font-bold">•</span>
+                                    <span>Закрепленный наставник, который проверяет задачи и помогает расти.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span class="text-orange-400 font-bold">•</span>
+                                    <span>Гибкий график от 20 часов в неделю — можно совмещать с парами.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Блок отзывов -->
+                <section class="panel-card">
+                    <div class="row-between mb-5">
+                        <div>
+                            <h2 class="text-lg font-bold text-white">Отзывы студентов о компании</h2>
+                            <p class="text-xs text-zinc-500 mt-1">Публикуются только после проверки отклика</p>
+                        </div>
+                        <a href="cabinet.html" class="btn-ghost-orange px-4 py-2 rounded-xl text-xs font-medium">
+                            Оставить отзыв
+                        </a>
+                    </div>
+
+                    <div id="reviewsList" class="stack-sm">
+                        <div class="sub-card">
+                            <div class="row-between mb-2">
+                                <span class="text-sm font-semibold text-zinc-200">Иван Петров, МГТУ им. Баумана</span>
+                                <span class="text-xs font-bold text-orange-400">★ 5.0</span>
+                            </div>
+                            <p class="text-xs text-zinc-400 leading-relaxed">
+                                Проходил стажировку 2 месяца. Зарплату выплатили вовремя, наставник реально уделял время и делал ревью кода. Никакой бесплатной рутины не было.
+                            </p>
+                        </div>
+
+                        <div class="sub-card">
+                            <div class="row-between mb-2">
+                                <span class="text-sm font-semibold text-zinc-200">Анна Смирнова, НИУ ВШЭ</span>
+                                <span class="text-xs font-bold text-orange-400">★ 4.8</span>
+                            </div>
+                            <p class="text-xs text-zinc-400 leading-relaxed">
+                                Отличный первый опыт, удалось спокойно совмещать с учебой на 3 курсе. После окончания стажировки предложили остаться в команде.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Правая колонка: форма отклика -->
+            <aside class="panel-card stack-col">
+                <div>
+                    <p class="text-xs uppercase tracking-wider text-zinc-500 font-semibold mb-1.5">Оплата стажировки</p>
+                    <p id="vacSalary" class="text-2xl font-extrabold text-orange-400">45 000 ₽ / мес</p>
+                </div>
+
+                <div class="sub-card">
+                    <p class="text-xs text-zinc-500 mb-1">Ваш наставник</p>
+                    <p id="vacMentor" class="text-sm font-semibold text-zinc-200">Алексей Смирнов, Senior Frontend</p>
+                </div>
+
+                <hr class="border-zinc-800">
+
+                <form id="applicationForm" onsubmit="submitApplication(event)" class="form-stack">
+                    <h3 class="text-base font-bold text-white">Откликнуться на стажировку</h3>
+
+                    <div class="field-group">
+                        <label class="text-xs text-zinc-400">ФИО *</label>
+                        <input id="appStudentName" type="text" required placeholder="Иванов Иван Иванович" class="form-field">
+                    </div>
+
+                    <div class="field-group">
+                        <label class="text-xs text-zinc-400">ВУЗ и курс *</label>
+                        <input id="appUniversity" type="text" required placeholder="Например, МГУ, 3 курс" class="form-field">
+                    </div>
+
+                    <div class="field-group">
+                        <label class="text-xs text-zinc-400">Навыки и стек *</label>
+                        <input id="appSkills" type="text" required placeholder="HTML, CSS, базовый JS, Figma..." class="form-field">
+                    </div>
+
+                    <div class="field-group">
+                        <label class="text-xs text-zinc-400">Telegram или телефон *</label>
+                        <input id="appContact" type="text" required placeholder="@username или +7..." class="form-field">
+                    </div>
+
+                    <button type="submit" class="btn-ghost-orange w-full py-3 rounded-xl text-sm font-semibold cursor-pointer mt-1">
+                        Отправить отклик
+                    </button>
+                </form>
+            </aside>
+        </div>
+    </main>
+
+    <!-- Уведомление -->
+    <div id="toast" class="hidden fixed bottom-5 right-5 bg-zinc-900 text-zinc-200 px-6 py-3.5 rounded-xl shadow-2xl font-medium z-50 border border-zinc-700 border-l-4 border-l-orange-500"></div>
+
+    <script>
+        const demoVacancies = {
+            1: {
+                title: "Junior Frontend-разработчик (стажер)",
+                company_name: "Т-Банк Образование",
+                category: "IT",
+                format: "Удаленно",
+                salary: "45 000 ₽ / мес",
+                tasks: "Верстка интерфейсов личного кабинета на HTML/CSS, работа с наставником, участие в командных созвонах и исправление багов на реальном продукте без бессмысленной рутины.",
+                mentor: "Алексей Смирнов, Senior Frontend",
+                rating: "4.9"
+            },
+            2: {
+                title: "Стажер UI/UX дизайнер",
+                company_name: "Яндекс Практикум",
+                category: "Дизайн",
+                format: "Гибрид",
+                salary: "40 000 ₽ / мес",
+                tasks: "Проектирование макетов страниц в Figma, сборка компонентов для дизайн-системы, проведение коридорных тестов и подготовка спецификаций для разработчиков.",
+                mentor: "Мария Волкова, Product Designer",
+                rating: "4.8"
+            }
+        };
+
+        const params = new URLSearchParams(window.location.search);
+        const vacId = params.get("id") || 1;
+        const currentVac = demoVacancies[vacId] || demoVacancies[1];
+
+        document.getElementById("vacTitle").textContent = currentVac.title;
+        document.getElementById("vacCompany").textContent = currentVac.company_name;
+        document.getElementById("vacCategory").textContent = currentVac.category;
+        document.getElementById("vacFormat").textContent = currentVac.format;
+        document.getElementById("vacSalary").textContent = currentVac.salary;
+        document.getElementById("vacTasks").textContent = currentVac.tasks;
+        document.getElementById("vacMentor").textContent = currentVac.mentor;
+        document.getElementById("vacRating").textContent = "★ " + currentVac.rating;
+
+        function submitApplication(event) {
+            event.preventDefault();
+            const toast = document.getElementById("toast");
+            toast.textContent = `Отклик на «${currentVac.title}» успешно отправлен!`;
+            toast.classList.remove("hidden");
+            event.target.reset();
+            setTimeout(() => toast.classList.add("hidden"), 4000);
+        }
+    </script>
+</body>
+</html>

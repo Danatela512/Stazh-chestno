@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кабинет студента — СтажЧестно</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-zinc-950 text-zinc-100 font-sans min-h-screen flex flex-col">
+
+    <!-- Верхняя шапка -->
+    <header class="bg-zinc-900 border-b border-zinc-800 sticky top-0 z-50">
+        <div class="full-fluid h-16 flex justify-between items-center">
+            <div class="flex items-center space-x-8">
+                <a href="index.html" class="logo-link flex items-center space-x-2.5">
+                    <div class="logo-box">
+                        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0112 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 011.043-3.296 3.746 3.746 0 013.296-1.043A3.746 3.746 0 0112 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 013.296 1.043 3.746 3.746 0 011.043 3.296A3.745 3.745 0 0121 12z" />
+                        </svg>
+                    </div>
+                    <span class="text-xl font-extrabold tracking-tight text-zinc-200 logo-part-1">
+                        Стаж<span class="text-sky-400 logo-part-2">Честно</span>
+                    </span>
+                </a>
+
+                <nav class="hidden md:flex space-x-6 text-sm font-medium">
+                    <a href="index.html" class="nav-link-sky">Стажировки</a>
+                    <a href="cabinet.html" class="text-orange-400 font-semibold">Кабинет студента</a>
+                    <a href="company.html" class="nav-link-sky">Работодателям</a>
+                    <a href="moderator.html" class="nav-link-orange">Модерация</a>
+                </nav>
+            </div>
+
+            <div class="flex items-center space-x-3">
+                <a href="company.html" class="hidden sm:inline-block btn-ghost-sky px-3.5 py-2 rounded-xl text-sm font-medium">
+                    Разместить стажировку
+                </a>
+                <a href="auth.html" class="btn-ghost-orange px-4 py-2 rounded-xl text-sm font-medium">
+                    Войти
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Основной контент -->
+    <main class="full-fluid py-8 flex-1">
+        <div style="margin-bottom: 24px;">
+            <h1 class="text-2xl md:text-3xl font-bold text-white" style="margin-bottom: 6px;">Кабинет студента</h1>
+            <p class="text-sm text-zinc-400">Отслеживайте статусы своих откликов и делитесь честными отзывами после прохождения стажировки</p>
+        </div>
+
+        <div class="page-grid-2">
+            <!-- Левая колонка: профиль и отклики студента -->
+            <div class="stack-col">
+                <!-- Мини-карточка профиля -->
+                <section class="panel-card">
+                    <div class="row-between">
+                        <div>
+                            <h2 class="text-lg font-bold text-white" style="margin-bottom: 4px;">Иван Иванович Иванов</h2>
+                            <p class="text-xs text-zinc-400">Студент • Направление: IT и веб-разработка • Telegram: <span class="text-sky-400">@student_vss</span></p>
+                        </div>
+                        <span class="tag-pill">Профиль подтвержден</span>
+                    </div>
+                </section>
+
+                <!-- Мои отклики (таблица applications) -->
+                <section class="panel-card">
+                    <div class="row-between" style="margin-bottom: 20px;">
+                        <h2 class="text-lg font-bold text-white">Мои отклики на стажировки</h2>
+                        <span class="text-xs text-zinc-400">Всего откликов: 3</span>
+                    </div>
+
+                    <div class="stack-sm">
+                        <div class="sub-card">
+                            <div class="row-between" style="margin-bottom: 8px;">
+                                <a href="vacancy.html?id=1" class="text-base font-bold text-zinc-100 nav-link-sky">Junior Frontend-разработчик (стажер)</a>
+                                <span class="status-published">Приглашён на созвон</span>
+                            </div>
+                            <p class="text-xs text-zinc-400" style="margin-bottom: 8px;">Т-Банк Образование • Удаленно • <span class="text-orange-400 font-semibold">45 000 ₽ / мес</span></p>
+                            <p class="text-xs text-zinc-500">Наставник: Алексей Смирнов • Отклик отправлен 15 декабря</p>
+                        </div>
+
+                        <div class="sub-card">
+                            <div class="row-between" style="margin-bottom: 8px;">
+                                <a href="vacancy.html?id=2" class="text-base font-bold text-zinc-100 nav-link-sky">Стажер UI/UX дизайнер</a>
+                                <span class="status-pending">На рассмотрении</span>
+                            </div>
+                            <p class="text-xs text-zinc-400" style="margin-bottom: 8px;">Яндекс Практикум • Гибрид • <span class="text-orange-400 font-semibold">40 000 ₽ / мес</span></p>
+                            <p class="text-xs text-zinc-500">Наставник: Мария Волкова • Отклик отправлен 16 декабря</p>
+                        </div>
+
+                        <div class="sub-card">
+                            <div class="row-between" style="margin-bottom: 8px;">
+                                <span class="text-base font-bold text-zinc-100">Стажер продуктовый аналитик</span>
+                                <span class="tag-pill">Стажировка завершена</span>
+                            </div>
+                            <p class="text-xs text-zinc-400" style="margin-bottom: 8px;">Ozon Tech • Удаленно • <span class="text-orange-400 font-semibold">50 000 ₽ / мес</span></p>
+                            <p class="text-xs text-zinc-500">Можно оставить честный отзыв о компании в форме справа</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Мои отправленные отзывы -->
+                <section class="panel-card">
+                    <h2 class="text-lg font-bold text-white" style="margin-bottom: 16px;">Мои отзывы о работодателях</h2>
+                    <div id="myReviewsList" class="stack-sm">
+                        <div class="sub-card">
+                            <div class="row-between" style="margin-bottom: 8px;">
+                                <span class="text-sm font-bold text-zinc-200">Ozon Tech</span>
+                                <div class="badges-group">
+                                    <span class="text-xs font-bold text-orange-400">★ 5.0</span>
+                                    <span class="status-published">Опубликован</span>
+                                </div>
+                            </div>
+                            <p class="text-xs text-zinc-400 leading-relaxed">
+                                Проходил стажировку 1,5 месяца. Оплату перевели точно в срок, наставник помогал с SQL-запросами. Отличный старт без бесплатной рутины.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Правая колонка: форма добавления отзыва (таблица reviews) -->
+            <aside class="panel-card">
+                <form id="reviewForm" onsubmit="submitReview(event)" class="form-stack">
+                    <div>
+                        <h2 class="text-lg font-bold text-white" style="margin-bottom: 4px;">Оставить честный отзыв</h2>
+                        <p class="text-xs text-zinc-500">Оцените компанию после практики: заплатили ли вовремя и был ли наставник</p>
+                    </div>
+
+                    <div class="field-group">
+                        <label class="text-xs text-zinc-400">Компания *</label>
+                        <input id="revCompany" type="text" required placeholder="Например, Т-Банк Образование" class="form-field">
+                    </div>
+
+                    <div class="field-group">
+                        <label class="text-xs text-zinc-400">Ваше имя и ВУЗ *</label>
+                        <input id="revStudent" type="text" required placeholder="Иван Иванов, МГТУ им. Баумана" class="form-field">
+                    </div>
+
+                    <div class="field-group">
+                        <label class="text-xs text-zinc-400">Оценка стажировки *</label>
+                        <select id="revRating" class="form-field cursor-pointer">
+                            <option value="5">5 — Отлично (всё честно, платили и обучали)</option>
+                            <option value="4">4 — Хорошо (были мелкие недочеты)</option>
+                            <option value="3">3 — Средне (мало внимания наставника)</option>
+                            <option value="2">2 — Плохо (много рутины, задержка оплаты)</option>
+                            <option value="1">1 — Обман (не заплатили или не было обучения)</option>
+                        </select>
+                    </div>
+
+                    <div class="field-group">
+                        <label class="text-xs text-zinc-400">Ваш отзыв *</label>
+                        <textarea id="revText" rows="4" required placeholder="Расскажите, какие задачи вы выполняли, помог ли наставник и выполнила ли компания обещания по оплате..." class="form-field"></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-ghost-orange w-full py-3 rounded-xl text-sm font-semibold cursor-pointer" style="margin-top: 6px;">
+                        Отправить отзыв на проверку
+                    </button>
+                </form>
+            </aside>
+        </div>
+    </main>
+
+    <!-- Уведомление -->
+    <div id="toast" class="hidden fixed bottom-5 right-5 bg-zinc-900 text-zinc-200 px-6 py-3.5 rounded-xl shadow-2xl font-medium z-50 border border-zinc-700 border-l-4 border-l-orange-500"></div>
+
+    <script>
+        function submitReview(event) {
+            event.preventDefault();
+
+            const company = document.getElementById("revCompany").value;
+            const rating = document.getElementById("revRating").value;
+            const text = document.getElementById("revText").value;
+
+            const list = document.getElementById("myReviewsList");
+            const reviewHTML = `
+                <div class="sub-card">
+                    <div class="row-between" style="margin-bottom: 8px;">
+                        <span class="text-sm font-bold text-zinc-200">${company}</span>
+                        <div class="badges-group">
+                            <span class="text-xs font-bold text-orange-400">★ ${rating}.0</span>
+                            <span class="status-pending">На модерации</span>
+                        </div>
+                    </div>
+                    <p class="text-xs text-zinc-400 leading-relaxed">${text}</p>
+                </div>
+            `;
+
+            list.insertAdjacentHTML("afterbegin", reviewHTML);
+
+            const toast = document.getElementById("toast");
+            toast.textContent = `Отзыв о компании «${company}» отправлен на модерацию!`;
+            toast.classList.remove("hidden");
+            event.target.reset();
+            setTimeout(() => toast.classList.add("hidden"), 4000);
+        }
+    </script>
+</body>
+</html>
