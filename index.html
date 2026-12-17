@@ -3,57 +3,355 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>СтажЧестно — проверенные оплачиваемые стажировки без опыта</title>
-    <script src="https://tailwindcss.com"></script>
-</head>
-<body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col">
+    <title>СтажЧестно — оплачиваемые стажировки без опыта</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
 
-    <header class="bg-white border-b border-slate-200 sticky top-0 z-10">
-        <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
-            <a href="index.html" class="text-2xl font-bold text-sky-600">Стаж<span class="text-orange-500">Честно</span></a>
-            <nav class="hidden md:flex space-x-6 text-sm font-medium">
-                <a href="index.html" class="text-sky-600">Стажировки</a>
-                <a href="cabinet.html" class="hover:text-sky-600">Кабинет студента</a>
-                <a href="company.html" class="hover:text-sky-600">Работодателям</a>
-                <a href="moderator.html" class="hover:text-sky-600">Модерация</a>
-            </nav>
-            <a href="auth.html" class="bg-sky-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-sky-700 transition">Войти</a>
+        /* На всю ширину без пустых полей по бокам */
+        .full-fluid {
+            width: 100%;
+            max-width: 100%;
+            padding-left: 32px;
+            padding-right: 32px;
+        }
+        @media (max-width: 640px) {
+            .full-fluid {
+                padding-left: 16px;
+                padding-right: 16px;
+            }
+        }
+
+        /* Минималистичное лого */
+        .logo-box {
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            background-color: #09090b;
+            border: 1px solid #27272a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fb923c;
+            transition: all 0.2s ease;
+        }
+        .logo-link:hover .logo-box {
+            border-color: rgba(249, 115, 22, 0.6);
+            color: #38bdf8;
+        }
+        .logo-link:hover .logo-part-1 { color: #ffffff; }
+        .logo-link:hover .logo-part-2 { color: #fb923c; }
+
+        /* Ссылки в шапке */
+        .nav-link-sky { color: #a1a1aa; transition: color 0.2s ease; }
+        .nav-link-sky:hover { color: #38bdf8; }
+        .nav-link-orange { color: #a1a1aa; transition: color 0.2s ease; }
+        .nav-link-orange:hover { color: #fb923c; }
+
+        /* Кнопки в цвет фона с подсветкой при наведении */
+        .btn-ghost-orange {
+            background-color: #18181b;
+            border: 1px solid #27272a;
+            color: #a1a1aa;
+            transition: all 0.2s ease;
+        }
+        .btn-ghost-orange:hover {
+            background-color: #27272a;
+            border-color: rgba(249, 115, 22, 0.55);
+            color: #fb923c;
+        }
+
+        .btn-ghost-sky {
+            background-color: #18181b;
+            border: 1px solid #27272a;
+            color: #a1a1aa;
+            transition: all 0.2s ease;
+        }
+        .btn-ghost-sky:hover {
+            background-color: #27272a;
+            border-color: rgba(56, 189, 248, 0.55);
+            color: #38bdf8;
+        }
+
+        /* Заголовок над карточками + четкий отступ от кнопки фильтров */
+        .catalog-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        .catalog-title-group {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+        .filter-toggle-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 16px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        /* Затемнение фона при открытии фильтров */
+        .filter-backdrop {
+            position: fixed;
+            inset: 0;
+            background-color: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(2px);
+            z-index: 30;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease;
+        }
+        .filter-backdrop.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        /* Выдвижная панель фильтров: верх с фильтрами + низ с плашкой */
+        .filter-drawer {
+            position: fixed;
+            top: 64px;
+            left: 0;
+            bottom: 0;
+            width: 320px;
+            max-width: 85vw;
+            background-color: #18181b;
+            border-right: 1px solid #27272a;
+            padding: 24px;
+            z-index: 40;
+            transform: translateX(-100%);
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 24px;
+        }
+        .filter-drawer.open {
+            transform: translateX(0);
+        }
+
+        .filter-header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .filter-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            font-size: 14px;
+        }
+        .filter-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        /* Плашка «Стандарт СтажЧестно» в самом низу с нормальными внутренними отступами */
+        .standard-box {
+            background-color: #09090b;
+            border: 1px solid #27272a;
+            border-radius: 14px;
+            padding: 16px 18px;
+            margin-top: auto;
+        }
+        .standard-box-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+        .standard-box-text {
+            font-size: 12px;
+            color: #a1a1aa;
+            line-height: 1.5;
+            padding-left: 2px;
+        }
+
+        /* Карточки стажировок */
+        .internship-card {
+            background-color: #18181b;
+            padding: 28px;
+            border-radius: 16px;
+            border: 1px solid #27272a;
+            transition: border-color 0.2s ease;
+            width: 100%;
+        }
+        .internship-card:hover {
+            border-color: rgba(56, 189, 248, 0.45);
+        }
+        .card-title-link {
+            font-size: 22px;
+            font-weight: 700;
+            color: #f4f4f5;
+            transition: color 0.2s ease;
+        }
+        .card-title-link:hover {
+            color: #38bdf8;
+        }
+        .card-salary {
+            font-size: 20px;
+            font-weight: 800;
+            color: #fb923c;
+            margin-top: 4px;
+        }
+    </style>
+</head>
+<body class="bg-zinc-950 text-zinc-100 font-sans min-h-screen flex flex-col">
+
+    <!-- Верхняя шапка -->
+    <header class="bg-zinc-900 border-b border-zinc-800 sticky top-0 z-50">
+        <div class="full-fluid h-16 flex justify-between items-center">
+            <div class="flex items-center space-x-8">
+                <a href="index.html" class="logo-link flex items-center space-x-2.5">
+                    <div class="logo-box">
+                        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0112 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 011.043-3.296 3.746 3.746 0 013.296-1.043A3.746 3.746 0 0112 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 013.296 1.043 3.746 3.746 0 011.043 3.296A3.745 3.745 0 0121 12z" />
+                        </svg>
+                    </div>
+                    <span class="text-xl font-extrabold tracking-tight text-zinc-200 logo-part-1">
+                        Стаж<span class="text-sky-400 logo-part-2">Честно</span>
+                    </span>
+                </a>
+
+                <nav class="hidden md:flex space-x-6 text-sm font-medium">
+                    <a href="index.html" class="text-orange-400 font-semibold">Стажировки</a>
+                    <a href="cabinet.html" class="nav-link-sky">Кабинет студента</a>
+                    <a href="company.html" class="nav-link-sky">Работодателям</a>
+                    <a href="moderator.html" class="nav-link-orange">Модерация</a>
+                </nav>
+            </div>
+
+            <div class="flex items-center space-x-3">
+                <a href="company.html" class="hidden sm:inline-block btn-ghost-sky px-3.5 py-2 rounded-xl text-sm font-medium">
+                    Разместить стажировку
+                </a>
+                <a href="auth.html" class="btn-ghost-orange px-4 py-2 rounded-xl text-sm font-medium">
+                    Войти
+                </a>
+            </div>
         </div>
     </header>
 
-    <section class="bg-sky-600 text-white py-16 px-4">
-        <div class="max-w-4xl mx-auto text-center">
-            <h1 class="text-3xl md:text-4xl font-bold mb-4">Первая оплачиваемая стажировка без опыта — с реальным наставником</h1>
-            <p class="text-sky-100 mb-6">Каждая вакансия проходит ручную проверку: мы отсеиваем бесплатный труд и гарантируем ментора.</p>
-            <div class="bg-white p-2 rounded-xl shadow-md flex flex-col md:flex-row gap-2 max-w-2xl mx-auto">
-                <input id="searchInput" type="text" placeholder="Должность или компания (например, ТехноСтарт, аналитик)..." class="flex-1 px-4 py-2 text-slate-800 outline-none rounded-lg">
-                <select id="specialtyFilter" class="px-4 py-2 text-slate-700 bg-slate-100 rounded-lg outline-none">
+    <!-- Строка поиска на всю ширину -->
+    <section class="bg-zinc-900/60 border-b border-zinc-800 py-6">
+        <div class="full-fluid">
+            <div class="flex flex-col md:flex-row gap-3">
+                <div class="flex-1">
+                    <input id="searchInput" type="text" placeholder="Профессия, должность или компания (например, Frontend, аналитик)..." class="w-full px-4 py-3 bg-zinc-950 border border-zinc-800 focus:border-sky-500 rounded-xl text-zinc-100 placeholder-zinc-500 outline-none transition">
+                </div>
+                <select id="specialtyFilter" class="btn-ghost-sky px-4 py-3 rounded-xl font-medium outline-none md:w-64 cursor-pointer">
                     <option value="all">Все направления</option>
                     <option value="IT">IT и разработка</option>
                     <option value="Аналитика">Аналитика</option>
                     <option value="Маркетинг">Маркетинг</option>
                     <option value="Дизайн">Дизайн</option>
                 </select>
+                <button onclick="renderCards()" class="btn-ghost-orange font-semibold px-8 py-3 rounded-xl cursor-pointer">
+                    Найти
+                </button>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 mt-3 text-xs text-zinc-500">
+                <span>Популярное:</span>
+                <button onclick="quickSearch('Frontend')" class="btn-ghost-sky px-3 py-1 rounded-full cursor-pointer">Frontend без опыта</button>
+                <button onclick="quickSearch('Аналитик')" class="btn-ghost-orange px-3 py-1 rounded-full cursor-pointer">Аналитик</button>
+                <button onclick="quickSearch('Дизайн')" class="btn-ghost-sky px-3 py-1 rounded-full cursor-pointer">UI/UX Дизайн</button>
             </div>
         </div>
     </section>
 
-    <main class="max-w-6xl mx-auto px-4 py-12 flex-1 w-full">
-        <!-- Добавлен счетчик найденных стажировок -->
-        <div class="flex justify-between items-center mb-6">
-            <h2 class="text-2xl font-bold text-slate-800">Актуальные стажировки</h2>
-            <span id="countLabel" class="text-sm font-medium text-slate-500">Загрузка...</span>
+    <!-- Затемнение фона при открытии фильтров -->
+    <div id="filterBackdrop" onclick="toggleFilters()" class="filter-backdrop"></div>
+
+    <!-- Выдвижная панель фильтров слева -->
+    <aside id="filterDrawer" class="filter-drawer">
+        <!-- Верхняя часть: сами фильтры -->
+        <div>
+            <div class="filter-header-row">
+                <h3 class="font-bold text-base text-zinc-100">Фильтры</h3>
+                <button onclick="toggleFilters()" class="btn-ghost-orange px-2.5 py-1 rounded-lg text-xs cursor-pointer">Закрыть ✕</button>
+            </div>
+
+            <h4 class="font-semibold text-xs uppercase tracking-wider text-zinc-500 mb-3">Формат работы</h4>
+            <div class="filter-list">
+                <label class="nav-link-orange filter-item">
+                    <input type="radio" name="formatFilter" value="all" checked onchange="renderCards()" class="accent-orange-500">
+                    <span>Любой формат</span>
+                </label>
+                <label class="nav-link-sky filter-item">
+                    <input type="radio" name="formatFilter" value="Удаленно" onchange="renderCards()" class="accent-sky-400">
+                    <span>Удаленно</span>
+                </label>
+                <label class="nav-link-orange filter-item">
+                    <input type="radio" name="formatFilter" value="Гибрид" onchange="renderCards()" class="accent-orange-500">
+                    <span>Гибрид</span>
+                </label>
+                <label class="nav-link-sky filter-item">
+                    <input type="radio" name="formatFilter" value="Офис" onchange="renderCards()" class="accent-sky-400">
+                    <span>В офисе</span>
+                </label>
+            </div>
         </div>
 
-        <!-- Добавлена сетка для карточек из базы -->
-        <div id="internshipsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            <p class="text-slate-400">Загружаем проверенные стажировки из базы...</p>
+        <!-- Нижняя часть: плашка «Стандарт СтажЧестно» в самом низу -->
+        <div class="standard-box">
+            <div class="standard-box-header">
+                <svg class="w-4 h-4 text-sky-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                </svg>
+                <p class="text-xs font-bold text-sky-400">Стандарт «СтажЧестно»</p>
+            </div>
+            <p class="standard-box-text">Все стажировки здесь оплачиваются, не требуют опыта и включают работу с наставником.</p>
+        </div>
+    </aside>
+
+    <!-- Основной контент на всю ширину -->
+    <main class="full-fluid py-8 flex-1">
+        <div class="catalog-header">
+            <div class="catalog-title-group">
+                <button onclick="toggleFilters()" class="btn-ghost-sky filter-toggle-btn">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"></path>
+                    </svg>
+                    <span>Фильтры</span>
+                </button>
+                <h1 class="text-xl md:text-2xl font-bold text-white">Оплачиваемые стажировки для студентов</h1>
+            </div>
+            <span id="countLabel" class="text-sm font-medium text-zinc-400">Загрузка...</span>
+        </div>
+
+        <!-- Список карточек -->
+        <div id="internshipsGrid" class="w-full space-y-5">
+            <div class="bg-zinc-900 p-10 rounded-2xl border border-zinc-800 text-center text-zinc-500">
+                Загружаем проверенные стажировки...
+            </div>
         </div>
     </main>
 
-    <!-- Всплывающее уведомление (Toast) об успешном отклике -->
-    <div id="toast" class="hidden fixed bottom-5 right-5 bg-emerald-600 text-white px-6 py-3 rounded-xl shadow-lg font-medium z-50"></div>
-    <script src="https://jsdelivr.net"></script>
+    <!-- Всплывающее уведомление -->
+    <div id="toast" class="hidden fixed bottom-5 right-5 bg-zinc-900 text-zinc-200 px-6 py-3.5 rounded-xl shadow-2xl font-medium z-50 border border-zinc-700 border-l-4 border-l-orange-500"></div>
+
+    <script>
+        function toggleFilters() {
+            document.getElementById('filterDrawer').classList.toggle('open');
+            document.getElementById('filterBackdrop').classList.toggle('open');
+        }
+    </script>
+    <script src="supabase.js"></script>
     <script src="app.js"></script>
 </body>
 </html>
