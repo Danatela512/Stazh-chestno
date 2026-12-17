@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Модерация — СтажЧестно</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-zinc-950 text-zinc-100 font-sans min-h-screen flex flex-col">
+
+    <!-- Верхняя шапка -->
+    <header class="bg-zinc-900 border-b border-zinc-800 sticky top-0 z-50">
+        <div class="full-fluid h-16 flex justify-between items-center">
+            <div class="flex items-center space-x-8">
+                <a href="index.html" class="logo-link flex items-center space-x-2.5">
+                    <div class="logo-box">
+                        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0112 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 011.043-3.296 3.746 3.746 0 013.296-1.043A3.746 3.746 0 0112 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 013.296 1.043 3.746 3.746 0 011.043 3.296A3.745 3.745 0 0121 12z" />
+                        </svg>
+                    </div>
+                    <span class="text-xl font-extrabold tracking-tight text-zinc-200 logo-part-1">
+                        Стаж<span class="text-sky-400 logo-part-2">Честно</span>
+                    </span>
+                </a>
+
+                <nav class="hidden md:flex space-x-6 text-sm font-medium">
+                    <a href="index.html" class="nav-link-sky">Стажировки</a>
+                    <a href="cabinet.html" class="nav-link-sky">Кабинет студента</a>
+                    <a href="company.html" class="nav-link-sky">Работодателям</a>
+                    <a href="moderator.html" class="text-orange-400 font-semibold">Модерация</a>
+                </nav>
+            </div>
+
+            <div class="flex items-center space-x-3">
+                <a href="company.html" class="hidden sm:inline-block btn-ghost-sky px-3.5 py-2 rounded-xl text-sm font-medium">
+                    Разместить стажировку
+                </a>
+                <a href="auth.html" class="btn-ghost-orange px-4 py-2 rounded-xl text-sm font-medium">
+                    Войти
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Основной контент -->
+    <main class="full-fluid py-8 flex-1">
+        <div style="margin-bottom: 24px;">
+            <h1 class="text-2xl md:text-3xl font-bold text-white" style="margin-bottom: 6px;">Панель модератора</h1>
+            <p class="text-sm text-zinc-400">Проверка новых стажировок на отсутствие бесплатной рутины и верификация отзывов студентов</p>
+        </div>
+
+        <div class="page-grid-equal">
+            <!-- Левая колонка: Очередь стажировок -->
+            <section class="panel-card">
+                <div class="row-between" style="margin-bottom: 20px;">
+                    <h2 class="text-lg font-bold text-white">Стажировки на проверке</h2>
+                    <span id="modVacCount" class="status-pending">Ожидают: 2</span>
+                </div>
+
+                <div id="modVacanciesList" class="stack-sm">
+                    <!-- Заявка 1 (хорошая) -->
+                    <div id="mod-vac-1" class="sub-card">
+                        <div class="row-between" style="margin-bottom: 8px;">
+                            <span class="text-base font-bold text-zinc-100">Стажер-аналитик данных (SQL / Python)</span>
+                            <span class="tag-pill">Аналитика</span>
+                        </div>
+                        <p class="text-xs text-zinc-400" style="margin-bottom: 10px;">
+                            Т-Банк Образование • Гибрид • <span class="text-orange-400 font-semibold">50 000 ₽ / мес</span>
+                        </p>
+                        <p class="text-xs text-zinc-400 leading-relaxed" style="margin-bottom: 10px;">
+                            <strong class="text-zinc-300">Задачи:</strong> Сбор продуктовых метрик, построение дашбордов и помощь в оценке A/B-тестов.
+                        </p>
+                        <p class="text-xs text-zinc-500" style="margin-bottom: 16px;">
+                            Наставник: Дмитрий Козлов, Lead Analyst
+                        </p>
+                        <div style="display: flex; gap: 10px;">
+                            <button onclick="handleModeration('mod-vac-1', 'vac', 'approve', 'Стажер-аналитик данных')" class="btn-ghost-sky" style="flex: 1; padding: 9px 14px; border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer;">
+                                Одобрить и опубликовать
+                            </button>
+                            <button onclick="handleModeration('mod-vac-1', 'vac', 'reject', 'Стажер-аналитик данных')" class="btn-ghost-orange" style="padding: 9px 16px; border-radius: 10px; font-size: 13px; font-weight: 500; cursor: pointer;">
+                                Отклонить
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Заявка 2 (подозрительная — без оплаты) -->
+                    <div id="mod-vac-2" class="sub-card">
+                        <div class="row-between" style="margin-bottom: 8px;">
+                            <span class="text-base font-bold text-zinc-100">Помощник в офис (работа с документами)</span>
+                            <span class="tag-pill">Маркетинг</span>
+                        </div>
+                        <p class="text-xs text-zinc-400" style="margin-bottom: 10px;">
+                            ООО «Вектор» • Офис • <span class="text-orange-400 font-semibold">Без оплаты (за опыт)</span>
+                        </p>
+                        <p class="text-xs text-zinc-400 leading-relaxed" style="margin-bottom: 10px;">
+                            <strong class="text-zinc-300">Задачи:</strong> Сканирование договоров, перенос данных в таблицы, выполнение поручений руководителя.
+                        </p>
+                        <p class="text-xs text-zinc-500" style="margin-bottom: 16px;">
+                            Наставник: Не указан
+                        </p>
+                        <div style="display: flex; gap: 10px;">
+                            <button onclick="handleModeration('mod-vac-2', 'vac', 'approve', 'Помощник в офис')" class="btn-ghost-sky" style="flex: 1; padding: 9px 14px; border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer;">
+                                Одобрить и опубликовать
+                            </button>
+                            <button onclick="handleModeration('mod-vac-2', 'vac', 'reject', 'Помощник в офис')" class="btn-ghost-orange" style="padding: 9px 16px; border-radius: 10px; font-size: 13px; font-weight: 500; cursor: pointer;">
+                                Отклонить
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Правая колонка: Очередь отзывов -->
+            <section class="panel-card">
+                <div class="row-between" style="margin-bottom: 20px;">
+                    <h2 class="text-lg font-bold text-white">Отзывы на проверке</h2>
+                    <span id="modRevCount" class="status-pending">Ожидают: 2</span>
+                </div>
+
+                <div id="modReviewsList" class="stack-sm">
+                    <!-- Отзыв 1 -->
+                    <div id="mod-rev-1" class="sub-card">
+                        <div class="row-between" style="margin-bottom: 8px;">
+                            <span class="text-sm font-bold text-zinc-200">Отзыв о «Яндекс Практикум»</span>
+                            <span class="text-xs font-bold text-orange-400">★ 5.0</span>
+                        </div>
+                        <p class="text-xs text-zinc-500" style="margin-bottom: 10px;">
+                            Автор: Максим Орлов, ИТМО • Отклик подтвержден в базе
+                        </p>
+                        <p class="text-xs text-zinc-400 leading-relaxed" style="margin-bottom: 16px;">
+                            Отличная стажировка! Наставник проверял каждый макет в Figma, заплатили ровно столько, сколько было указано в карточке вакансии.
+                        </p>
+                        <div style="display: flex; gap: 10px;">
+                            <button onclick="handleModeration('mod-rev-1', 'rev', 'approve', 'Яндекс Практикум')" class="btn-ghost-sky" style="flex: 1; padding: 9px 14px; border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer;">
+                                Опубликовать отзыв
+                            </button>
+                            <button onclick="handleModeration('mod-rev-1', 'rev', 'reject', 'Яндекс Практикум')" class="btn-ghost-orange" style="padding: 9px 16px; border-radius: 10px; font-size: 13px; font-weight: 500; cursor: pointer;">
+                                Отклонить
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Отзыв 2 -->
+                    <div id="mod-rev-2" class="sub-card">
+                        <div class="row-between" style="margin-bottom: 8px;">
+                            <span class="text-sm font-bold text-zinc-200">Отзыв о «Студия СайтПро»</span>
+                            <span class="text-xs font-bold text-orange-400">★ 2.0</span>
+                        </div>
+                        <p class="text-xs text-zinc-500" style="margin-bottom: 10px;">
+                            Автор: Дарья Соколова, РЭУ им. Плеханова • Отклик подтвержден в базе
+                        </p>
+                        <p class="text-xs text-zinc-400 leading-relaxed" style="margin-bottom: 16px;">
+                            Обещали обучение верстке, но по факту две недели заставляли просто копировать тексты на старый сайт. Заплатили только половину суммы.
+                        </p>
+                        <div style="display: flex; gap: 10px;">
+                            <button onclick="handleModeration('mod-rev-2', 'rev', 'approve', 'Студия СайтПро')" class="btn-ghost-sky" style="flex: 1; padding: 9px 14px; border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer;">
+                                Опубликовать отзыв
+                            </button>
+                            <button onclick="handleModeration('mod-rev-2', 'rev', 'reject', 'Студия СайтПро')" class="btn-ghost-orange" style="padding: 9px 16px; border-radius: 10px; font-size: 13px; font-weight: 500; cursor: pointer;">
+                                Отклонить
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Уведомление -->
+    <div id="toast" class="hidden fixed bottom-5 right-5 bg-zinc-900 text-zinc-200 px-6 py-3.5 rounded-xl shadow-2xl font-medium z-50 border border-zinc-700 border-l-4 border-l-orange-500"></div>
+
+    <script>
+        let vacQueue = 2;
+        let revQueue = 2;
+
+        function handleModeration(elementId, type, action, title) {
+            const card = document.getElementById(elementId);
+            if (card) {
+                card.remove();
+            }
+
+            if (type === 'vac') {
+                vacQueue = Math.max(0, vacQueue - 1);
+                document.getElementById('modVacCount').textContent = `Ожидают: ${vacQueue}`;
+                if (vacQueue === 0) {
+                    document.getElementById('modVacanciesList').innerHTML = `<div class="sub-card text-center text-xs text-zinc-500">Все заявки проверены</div>`;
+                }
+            } else {
+                revQueue = Math.max(0, revQueue - 1);
+                document.getElementById('modRevCount').textContent = `Ожидают: ${revQueue}`;
+                if (revQueue === 0) {
+                    document.getElementById('modReviewsList').innerHTML = `<div class="sub-card text-center text-xs text-zinc-500">Все отзывы проверены</div>`;
+                }
+            }
+
+            const toast = document.getElementById("toast");
+            const actionText = action === 'approve' ? 'одобрено и опубликовано' : 'отклонено модератором';
+            toast.textContent = `«${title}» — ${actionText}!`;
+            toast.classList.remove("hidden");
+            setTimeout(() => toast.classList.add("hidden"), 4000);
+        }
+    </script>
+</body>
+</html>

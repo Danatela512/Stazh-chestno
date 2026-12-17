@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход и регистрация — СтажЧестно</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-zinc-950 text-zinc-100 font-sans min-h-screen flex flex-col">
+
+    <!-- Верхняя шапка -->
+    <header class="bg-zinc-900 border-b border-zinc-800 sticky top-0 z-50">
+        <div class="full-fluid h-16 flex justify-between items-center">
+            <div class="flex items-center space-x-8">
+                <a href="index.html" class="logo-link flex items-center space-x-2.5">
+                    <div class="logo-box">
+                        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0112 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 011.043-3.296 3.746 3.746 0 013.296-1.043A3.746 3.746 0 0112 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 013.296 1.043 3.746 3.746 0 011.043 3.296A3.745 3.745 0 0121 12z" />
+                        </svg>
+                    </div>
+                    <span class="text-xl font-extrabold tracking-tight text-zinc-200 logo-part-1">
+                        Стаж<span class="text-sky-400 logo-part-2">Честно</span>
+                    </span>
+                </a>
+
+                <nav class="hidden md:flex space-x-6 text-sm font-medium">
+                    <a href="index.html" class="nav-link-sky">Стажировки</a>
+                    <a href="cabinet.html" class="nav-link-sky">Кабинет студента</a>
+                    <a href="company.html" class="nav-link-sky">Работодателям</a>
+                    <a href="moderator.html" class="nav-link-orange">Модерация</a>
+                </nav>
+            </div>
+
+            <div class="flex items-center space-x-3">
+                <a href="company.html" class="hidden sm:inline-block btn-ghost-sky px-3.5 py-2 rounded-xl text-sm font-medium">
+                    Разместить стажировку
+                </a>
+                <a href="auth.html" class="btn-ghost-orange px-4 py-2 rounded-xl text-sm font-medium" style="color: #fb923c; border-color: rgba(249, 115, 22, 0.55);">
+                    Войти
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Основной контент -->
+    <main class="full-fluid py-10 flex-1">
+        <div class="panel-card" style="max-width: 480px; margin: 20px auto;">
+            
+            <!-- Переключатель режимов -->
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 24px;">
+                <button id="tabLogin" type="button" onclick="switchAuthMode('login')" class="btn-ghost-orange" style="padding: 11px; border-radius: 12px; font-size: 14px; font-weight: 600; cursor: pointer; color: #fb923c; border-color: rgba(249, 115, 22, 0.55);">
+                    Вход
+                </button>
+                <button id="tabRegister" type="button" onclick="switchAuthMode('register')" class="btn-ghost-sky" style="padding: 11px; border-radius: 12px; font-size: 14px; font-weight: 600; cursor: pointer;">
+                    Регистрация
+                </button>
+            </div>
+
+            <!-- 1. Форма ВХОДА (показывается по умолчанию) -->
+            <form id="loginForm" onsubmit="handleAuth(event, 'login')" class="form-stack" style="display: flex;">
+                <p class="text-xs text-zinc-400">Введите почту и пароль, чтобы перейти в личный кабинет</p>
+
+                <div class="field-group">
+                    <label class="text-xs text-zinc-400">Электронная почта *</label>
+                    <input type="email" required placeholder="student@university.ru" class="form-field">
+                </div>
+
+                <div class="field-group">
+                    <label class="text-xs text-zinc-400">Пароль *</label>
+                    <input type="password" required placeholder="••••••••" class="form-field">
+                </div>
+
+                <button type="submit" class="btn-ghost-orange w-full py-3 rounded-xl text-sm font-semibold cursor-pointer" style="margin-top: 6px;">
+                    Продолжить
+                </button>
+            </form>
+
+            <!-- 2. Форма РЕГИСТРАЦИИ (скрыта по умолчанию) -->
+            <form id="registerForm" onsubmit="handleAuth(event, 'register')" class="form-stack" style="display: none;">
+                <p class="text-xs text-zinc-400">Выберите вашу роль на платформе и заполните профиль</p>
+
+                <!-- Выбор роли -->
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                    <label class="sub-card" style="display: flex; align-items: center; gap: 8px; padding: 12px 14px; cursor: pointer;">
+                        <input type="radio" name="userRole" value="student" checked onchange="toggleRoleFields()" class="accent-orange-500">
+                        <span class="text-xs font-semibold text-zinc-200">Я студент</span>
+                    </label>
+                    <label class="sub-card" style="display: flex; align-items: center; gap: 8px; padding: 12px 14px; cursor: pointer;">
+                        <input type="radio" name="userRole" value="company" onchange="toggleRoleFields()" class="accent-sky-400">
+                        <span class="text-xs font-semibold text-zinc-200">Я работодатель</span>
+                    </label>
+                </div>
+
+                <div class="field-group">
+                    <label id="nameLabel" class="text-xs text-zinc-400">ФИО *</label>
+                    <input type="text" required placeholder="Иванов Иван Иванович" class="form-field">
+                </div>
+
+                <div class="field-group">
+                    <label class="text-xs text-zinc-400">Электронная почта *</label>
+                    <input type="email" required placeholder="name@example.ru" class="form-field">
+                </div>
+
+                <div id="universityGroup" class="field-group" style="display: flex;">
+                    <label class="text-xs text-zinc-400">Учебное заведение и курс *</label>
+                    <input type="text" placeholder="Например, МГТУ им. Баумана, 2 курс" class="form-field">
+                </div>
+
+                <div id="skillsGroup" class="field-group" style="display: flex;">
+                    <label class="text-xs text-zinc-400">Навыки и направление</label>
+                    <input type="text" placeholder="HTML, CSS, Аналитика, Дизайн..." class="form-field">
+                </div>
+
+                <div class="field-group">
+                    <label class="text-xs text-zinc-400">Telegram для связи *</label>
+                    <input type="text" required placeholder="@username" class="form-field">
+                </div>
+
+                <div class="field-group">
+                    <label class="text-xs text-zinc-400">Придумайте пароль *</label>
+                    <input type="password" required placeholder="••••••••" class="form-field">
+                </div>
+
+                <button type="submit" class="btn-ghost-sky w-full py-3 rounded-xl text-sm font-semibold cursor-pointer" style="margin-top: 6px;">
+                    Создать аккаунт
+                </button>
+            </form>
+        </div>
+    </main>
+
+    <!-- Уведомление -->
+    <div id="toast" class="hidden fixed bottom-5 right-5 bg-zinc-900 text-zinc-200 px-6 py-3.5 rounded-xl shadow-2xl font-medium z-50 border border-zinc-700 border-l-4 border-l-orange-500"></div>
+
+    <script>
+        function switchAuthMode(mode) {
+            const loginForm = document.getElementById('loginForm');
+            const registerForm = document.getElementById('registerForm');
+            const tabLogin = document.getElementById('tabLogin');
+            const tabRegister = document.getElementById('tabRegister');
+
+            if (mode === 'login') {
+                loginForm.style.display = 'flex';
+                registerForm.style.display = 'none';
+                tabLogin.style.color = '#fb923c';
+                tabLogin.style.borderColor = 'rgba(249, 115, 22, 0.55)';
+                tabRegister.style.color = '#a1a1aa';
+                tabRegister.style.borderColor = '#27272a';
+            } else {
+                loginForm.style.display = 'none';
+                registerForm.style.display = 'flex';
+                tabRegister.style.color = '#38bdf8';
+                tabRegister.style.borderColor = 'rgba(56, 189, 248, 0.55)';
+                tabLogin.style.color = '#a1a1aa';
+                tabLogin.style.borderColor = '#27272a';
+            }
+        }
+
+        function toggleRoleFields() {
+            const role = document.querySelector('input[name="userRole"]:checked').value;
+            const nameLabel = document.getElementById('nameLabel');
+            const universityGroup = document.getElementById('universityGroup');
+            const skillsGroup = document.getElementById('skillsGroup');
+
+            if (role === 'company') {
+                nameLabel.textContent = 'Название компании и ФИО представителя *';
+                universityGroup.style.display = 'none';
+                skillsGroup.style.display = 'none';
+            } else {
+                nameLabel.textContent = 'ФИО *';
+                universityGroup.style.display = 'flex';
+                skillsGroup.style.display = 'flex';
+            }
+        }
+
+        function handleAuth(event, mode) {
+            event.preventDefault();
+            const toast = document.getElementById("toast");
+
+            if (mode === 'login') {
+                toast.textContent = "Вход выполнен! Перенаправляем в кабинет...";
+                toast.classList.remove("hidden");
+                setTimeout(() => { window.location.href = "cabinet.html"; }, 1200);
+            } else {
+                const role = document.querySelector('input[name="userRole"]:checked').value;
+                toast.textContent = "Аккаунт создан! Перенаправляем...";
+                toast.classList.remove("hidden");
+                setTimeout(() => {
+                    window.location.href = role === 'company' ? "company.html" : "cabinet.html";
+                }, 1200);
+            }
+        }
+    </script>
+</body>
+</html>
