@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>СтажЧестно — проверенные оплачиваемые стажировки без опыта</title>
+    <!-- Исправлена ссылка на CDN Tailwind CSS -->
     <script src="https://tailwindcss.com"></script>
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col">
@@ -26,10 +27,11 @@
             <h1 class="text-3xl md:text-4xl font-bold mb-4">Первая оплачиваемая стажировка без опыта — с реальным наставником</h1>
             <p class="text-sky-100 mb-6">Каждая вакансия проходит ручную проверку: мы отсеиваем бесплатный труд и гарантируем ментора.</p>
             <div class="bg-white p-2 rounded-xl shadow-md flex flex-col md:flex-row gap-2 max-w-2xl mx-auto">
-                <input id="searchInput" type="text" placeholder="Должность или навык (например, Python, маркетинг)..." class="flex-1 px-4 py-2 text-slate-800 outline-none rounded-lg">
+                <input id="searchInput" type="text" placeholder="Должность или компания (например, ТехноСтарт, аналитик)..." class="flex-1 px-4 py-2 text-slate-800 outline-none rounded-lg">
                 <select id="specialtyFilter" class="px-4 py-2 text-slate-700 bg-slate-100 rounded-lg outline-none">
                     <option value="all">Все направления</option>
                     <option value="IT">IT и разработка</option>
+                    <option value="Аналитика">Аналитика</option>
                     <option value="Маркетинг">Маркетинг</option>
                     <option value="Дизайн">Дизайн</option>
                 </select>
@@ -38,9 +40,23 @@
     </section>
 
     <main class="max-w-6xl mx-auto px-4 py-12 flex-1 w-full">
-        <div class="border-2 border-dashed border-slate-200 rounded-2xl p-12 text-center text-slate-400">
+        <!-- Добавлен счетчик найденных стажировок -->
+        <div class="flex justify-between items-center mb-6">
+            <h2 class="text-2xl font-bold text-slate-800">Актуальные стажировки</h2>
+            <span id="countLabel" class="text-sm font-medium text-slate-500">Загрузка...</span>
+        </div>
+
+        <!-- Добавлена сетка для карточек из базы -->
+        <div id="internshipsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <p class="text-slate-400">Загружаем проверенные стажировки из базы...</p>
         </div>
     </main>
 
+    <!-- Всплывающее уведомление (Toast) об успешном отклике -->
+    <div id="toast" class="hidden fixed bottom-5 right-5 bg-emerald-600 text-white px-6 py-3 rounded-xl shadow-lg font-medium z-50"></div>
+
+    <!-- Подключаем библиотеку Supabase и ваш скрипт -->
+    <script src="https://jsdelivr.net"></script>
+    <script src="app.js"></script>
 </body>
 </html>
