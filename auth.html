@@ -25,17 +25,17 @@
 
                 <nav class="hidden md:flex space-x-6 text-sm font-medium">
                     <a href="index.html" class="nav-link-sky">Стажировки</a>
-                    <a href="cabinet.html" class="nav-link-sky">Кабинет студента</a>
-                    <a href="company.html" class="nav-link-sky">Работодателям</a>
+                    <a id="navStudentLink" href="cabinet.html" class="nav-link-sky">Кабинет студента</a>
+                    <a id="navCompanyLink" href="company.html" class="nav-link-sky">Работодателям</a>
                     <a href="moderator.html" class="nav-link-orange">Модерация</a>
                 </nav>
             </div>
 
             <div class="flex items-center space-x-3">
-                <a href="company.html" class="hidden sm:inline-block btn-ghost-sky px-3.5 py-2 rounded-xl text-sm font-medium">
+                <a id="headerPostBtn" href="company.html" class="hidden sm:inline-block btn-ghost-sky px-3.5 py-2 rounded-xl text-sm font-medium">
                     Разместить стажировку
                 </a>
-                <a href="auth.html" class="btn-ghost-orange px-4 py-2 rounded-xl text-sm font-medium" style="color: #fb923c; border-color: rgba(249, 115, 22, 0.55);">
+                <a id="headerAuthBtn" href="auth.html" class="btn-ghost-orange px-4 py-2 rounded-xl text-sm font-medium" style="color: #fb923c; border-color: rgba(249, 115, 22, 0.55);">
                     Войти
                 </a>
             </div>
@@ -45,6 +45,19 @@
     <!-- Основной контент -->
     <main class="full-fluid py-10 flex-1">
         <div class="panel-card" style="max-width: 480px; margin: 20px auto;">
+
+            <!-- Плашка, если пользователь уже вошел -->
+            <div id="alreadyLoggedBox" class="hidden sub-card" style="margin-bottom: 20px;">
+                <p id="alreadyLoggedText" class="text-xs text-zinc-300 mb-3"></p>
+                <div style="display: flex; gap: 10px;">
+                    <a id="goCabinetLink" href="cabinet.html" class="btn-ghost-sky text-center" style="flex: 1; padding: 9px 12px; border-radius: 10px; font-size: 12px; font-weight: 600;">
+                        Перейти в кабинет
+                    </a>
+                    <button type="button" onclick="logoutUser()" class="btn-ghost-orange" style="padding: 9px 14px; border-radius: 10px; font-size: 12px; font-weight: 500; cursor: pointer;">
+                        Выйти
+                    </button>
+                </div>
+            </div>
             
             <!-- Переключатель режимов -->
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 24px;">
@@ -62,15 +75,15 @@
 
                 <div class="field-group">
                     <label class="text-xs text-zinc-400">Электронная почта *</label>
-                    <input type="email" required placeholder="student@university.ru" class="form-field">
+                    <input id="loginEmail" type="email" required placeholder="student@university.ru" class="form-field">
                 </div>
 
                 <div class="field-group">
                     <label class="text-xs text-zinc-400">Пароль *</label>
-                    <input type="password" required placeholder="••••••••" class="form-field">
+                    <input id="loginPassword" type="password" required placeholder="••••••••" class="form-field">
                 </div>
 
-                <button type="submit" class="btn-ghost-orange w-full py-3 rounded-xl text-sm font-semibold cursor-pointer" style="margin-top: 6px;">
+                <button id="loginSubmitBtn" type="submit" class="btn-ghost-orange w-full py-3 rounded-xl text-sm font-semibold cursor-pointer" style="margin-top: 6px;">
                     Продолжить
                 </button>
             </form>
@@ -93,35 +106,35 @@
 
                 <div class="field-group">
                     <label id="nameLabel" class="text-xs text-zinc-400">ФИО *</label>
-                    <input type="text" required placeholder="Иванов Иван Иванович" class="form-field">
+                    <input id="regName" type="text" required placeholder="Иванов Иван Иванович" class="form-field">
                 </div>
 
                 <div class="field-group">
                     <label class="text-xs text-zinc-400">Электронная почта *</label>
-                    <input type="email" required placeholder="name@example.ru" class="form-field">
+                    <input id="regEmail" type="email" required placeholder="name@example.ru" class="form-field">
                 </div>
 
                 <div id="universityGroup" class="field-group" style="display: flex;">
                     <label class="text-xs text-zinc-400">Учебное заведение и курс *</label>
-                    <input type="text" placeholder="Например, МГТУ им. Баумана, 2 курс" class="form-field">
+                    <input id="regUniversity" type="text" required placeholder="Например, МГТУ им. Баумана, 2 курс" class="form-field">
                 </div>
 
                 <div id="skillsGroup" class="field-group" style="display: flex;">
                     <label class="text-xs text-zinc-400">Навыки и направление</label>
-                    <input type="text" placeholder="HTML, CSS, Аналитика, Дизайн..." class="form-field">
+                    <input id="regSkills" type="text" placeholder="HTML, CSS, Аналитика, Дизайн..." class="form-field">
                 </div>
 
                 <div class="field-group">
                     <label class="text-xs text-zinc-400">Telegram для связи *</label>
-                    <input type="text" required placeholder="@username" class="form-field">
+                    <input id="regTelegram" type="text" required placeholder="@username" class="form-field">
                 </div>
 
                 <div class="field-group">
                     <label class="text-xs text-zinc-400">Придумайте пароль *</label>
-                    <input type="password" required placeholder="••••••••" class="form-field">
+                    <input id="regPassword" type="password" required placeholder="••••••••" class="form-field">
                 </div>
 
-                <button type="submit" class="btn-ghost-sky w-full py-3 rounded-xl text-sm font-semibold cursor-pointer" style="margin-top: 6px;">
+                <button id="registerSubmitBtn" type="submit" class="btn-ghost-sky w-full py-3 rounded-xl text-sm font-semibold cursor-pointer" style="margin-top: 6px;">
                     Создать аккаунт
                 </button>
             </form>
@@ -131,7 +144,74 @@
     <!-- Уведомление -->
     <div id="toast" class="hidden fixed bottom-5 right-5 bg-zinc-900 text-zinc-200 px-6 py-3.5 rounded-xl shadow-2xl font-medium z-50 border border-zinc-700 border-l-4 border-l-orange-500"></div>
 
+    <script src="supabase.js"></script>
     <script>
+        const SUPABASE_URL = 'https://stglxqcvpszjeldyypqe.supabase.co';
+        const SUPABASE_KEY = 'sb_publishable_DcZLxdZbmcIaO0M1WnJzYg_kOA-SvVG';
+        const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+        const currentUser = JSON.parse(localStorage.getItem('stazh_user') || 'null');
+
+        function getRedirectByRole(role) {
+            if (role === 'moderator') return 'moderator.html';
+            if (role === 'company') return 'company.html';
+            return 'cabinet.html';
+        }
+
+        function initAuthPageUI() {
+            if (!currentUser) return;
+
+            const authBtn = document.getElementById('headerAuthBtn');
+            const postBtn = document.getElementById('headerPostBtn');
+            const navStudent = document.getElementById('navStudentLink');
+            const navCompany = document.getElementById('navCompanyLink');
+            const alreadyBox = document.getElementById('alreadyLoggedBox');
+            const alreadyText = document.getElementById('alreadyLoggedText');
+            const goCabinetLink = document.getElementById('goCabinetLink');
+
+            const cabinetUrl = getRedirectByRole(currentUser.role);
+
+            if (authBtn) {
+                authBtn.textContent = currentUser.role === 'moderator'
+                    ? 'Панель модератора'
+                    : currentUser.role === 'company'
+                        ? 'Кабинет компании'
+                        : 'Мой кабинет';
+                authBtn.href = cabinetUrl;
+            }
+
+            if (currentUser.role === 'moderator') {
+                if (navStudent) navStudent.style.display = 'none';
+                if (navCompany) navCompany.style.display = 'none';
+                if (postBtn) postBtn.style.display = 'none';
+            } else if (currentUser.role === 'company') {
+                if (navStudent) navStudent.style.display = 'none';
+            } else {
+                if (postBtn) postBtn.style.display = 'none';
+                if (navCompany) navCompany.style.display = 'none';
+            }
+
+            if (alreadyBox && alreadyText && goCabinetLink) {
+                alreadyText.textContent = `Вы уже авторизованы как ${currentUser.name} (${currentUser.email})`;
+                goCabinetLink.href = cabinetUrl;
+                alreadyBox.classList.remove('hidden');
+            }
+        }
+
+        function logoutUser() {
+            localStorage.removeItem('stazh_user');
+            localStorage.removeItem('stazh_applied_ids');
+            showToast("Вы вышли из аккаунта");
+            setTimeout(() => window.location.reload(), 600);
+        }
+
+        function showToast(text) {
+            const toast = document.getElementById("toast");
+            toast.textContent = text;
+            toast.classList.remove("hidden");
+            setTimeout(() => toast.classList.add("hidden"), 4000);
+        }
+
         function switchAuthMode(mode) {
             const loginForm = document.getElementById('loginForm');
             const registerForm = document.getElementById('registerForm');
@@ -159,36 +239,136 @@
             const role = document.querySelector('input[name="userRole"]:checked').value;
             const nameLabel = document.getElementById('nameLabel');
             const universityGroup = document.getElementById('universityGroup');
+            const universityInput = document.getElementById('regUniversity');
             const skillsGroup = document.getElementById('skillsGroup');
 
             if (role === 'company') {
                 nameLabel.textContent = 'Название компании и ФИО представителя *';
                 universityGroup.style.display = 'none';
+                universityInput.removeAttribute('required');
                 skillsGroup.style.display = 'none';
             } else {
                 nameLabel.textContent = 'ФИО *';
                 universityGroup.style.display = 'flex';
+                universityInput.setAttribute('required', 'required');
                 skillsGroup.style.display = 'flex';
             }
         }
 
-        function handleAuth(event, mode) {
+        async function handleAuth(event, mode) {
             event.preventDefault();
-            const toast = document.getElementById("toast");
 
             if (mode === 'login') {
-                toast.textContent = "Вход выполнен! Перенаправляем в кабинет...";
-                toast.classList.remove("hidden");
-                setTimeout(() => { window.location.href = "cabinet.html"; }, 1200);
+                const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+                const btn = document.getElementById('loginSubmitBtn');
+
+                if (btn) {
+                    btn.disabled = true;
+                    btn.textContent = 'Входим...';
+                }
+
+                const { data, error } = await db
+                    .from('users')
+                    .select('*')
+                    .eq('email', email)
+                    .limit(1);
+
+                if (btn) {
+                    btn.disabled = false;
+                    btn.textContent = 'Продолжить';
+                }
+
+                if (error) {
+                    showToast("Ошибка базы данных: " + error.message);
+                    return;
+                }
+
+                if (!data || data.length === 0) {
+                    showToast("Пользователь с такой почтой не найден. Зарегистрируйтесь!");
+                    return;
+                }
+
+                const user = data[0];
+                localStorage.removeItem('stazh_applied_ids');
+                localStorage.setItem('stazh_user', JSON.stringify(user));
+                showToast(`С возвращением, ${user.name}!`);
+
+                setTimeout(() => {
+                    window.location.href = getRedirectByRole(user.role);
+                }, 900);
+
             } else {
                 const role = document.querySelector('input[name="userRole"]:checked').value;
-                toast.textContent = "Аккаунт создан! Перенаправляем...";
-                toast.classList.remove("hidden");
+                const name = document.getElementById('regName').value.trim();
+                const email = document.getElementById('regEmail').value.trim().toLowerCase();
+                const university = role === 'student' ? document.getElementById('regUniversity').value.trim() : '';
+                const skills = role === 'student' ? document.getElementById('regSkills').value.trim() : '';
+                const telegram = document.getElementById('regTelegram').value.trim();
+                const btn = document.getElementById('registerSubmitBtn');
+
+                if (btn) {
+                    btn.disabled = true;
+                    btn.textContent = 'Создаем аккаунт...';
+                }
+
+                const { data: existing, error: checkError } = await db
+                    .from('users')
+                    .select('id')
+                    .eq('email', email)
+                    .limit(1);
+
+                if (checkError) {
+                    if (btn) {
+                        btn.disabled = false;
+                        btn.textContent = 'Создать аккаунт';
+                    }
+                    showToast("Ошибка базы данных: " + checkError.message);
+                    return;
+                }
+
+                if (existing && existing.length > 0) {
+                    if (btn) {
+                        btn.disabled = false;
+                        btn.textContent = 'Создать аккаунт';
+                    }
+                    showToast("Аккаунт с этой почтой уже существует! Нажмите «Вход».");
+                    return;
+                }
+
+                const { data, error } = await db
+                    .from('users')
+                    .insert([{
+                        email: email,
+                        role: role,
+                        name: name,
+                        university: university,
+                        skills: skills,
+                        telegram: telegram
+                    }])
+                    .select();
+
+                if (btn) {
+                    btn.disabled = false;
+                    btn.textContent = 'Создать аккаунт';
+                }
+
+                if (error) {
+                    showToast("Ошибка при регистрации: " + error.message);
+                    return;
+                }
+
+                const createdUser = data && data[0] ? data[0] : { email, role, name, university, skills, telegram };
+                localStorage.removeItem('stazh_applied_ids');
+                localStorage.setItem('stazh_user', JSON.stringify(createdUser));
+                showToast("Аккаунт создан! Перенаправляем...");
+
                 setTimeout(() => {
-                    window.location.href = role === 'company' ? "company.html" : "cabinet.html";
-                }, 1200);
+                    window.location.href = getRedirectByRole(role);
+                }, 900);
             }
         }
+
+        initAuthPageUI();
     </script>
 </body>
 </html>

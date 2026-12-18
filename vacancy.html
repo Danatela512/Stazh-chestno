@@ -25,17 +25,17 @@
 
                 <nav class="hidden md:flex space-x-6 text-sm font-medium">
                     <a href="index.html" class="text-orange-400 font-semibold">Стажировки</a>
-                    <a href="cabinet.html" class="nav-link-sky">Кабинет студента</a>
-                    <a href="company.html" class="nav-link-sky">Работодателям</a>
+                    <a id="navStudentLink" href="cabinet.html" class="nav-link-sky">Кабинет студента</a>
+                    <a id="navCompanyLink" href="company.html" class="nav-link-sky">Работодателям</a>
                     <a href="moderator.html" class="nav-link-orange">Модерация</a>
                 </nav>
             </div>
 
             <div class="flex items-center space-x-3">
-                <a href="company.html" class="hidden sm:inline-block btn-ghost-sky px-3.5 py-2 rounded-xl text-sm font-medium">
+                <a id="headerPostBtn" href="company.html" class="hidden sm:inline-block btn-ghost-sky px-3.5 py-2 rounded-xl text-sm font-medium">
                     Разместить стажировку
                 </a>
-                <a href="auth.html" class="btn-ghost-orange px-4 py-2 rounded-xl text-sm font-medium">
+                <a id="headerAuthBtn" href="auth.html" class="btn-ghost-orange px-4 py-2 rounded-xl text-sm font-medium">
                     Войти
                 </a>
             </div>
@@ -51,14 +51,23 @@
             </a>
         </div>
 
-        <div class="page-grid-2">
+        <!-- Состояние, если стажировка не найдена -->
+        <div id="notFoundBox" class="hidden panel-card text-center" style="max-width: 520px; margin: 40px auto;">
+            <h2 class="text-xl font-bold text-white mb-2">Стажировка не найдена</h2>
+            <p class="text-sm text-zinc-400 mb-5">Возможно, она была удалена или еще не прошла проверку модератора.</p>
+            <a href="index.html" class="btn-ghost-orange inline-block px-6 py-2.5 rounded-xl text-sm font-semibold">
+                Перейти в каталог стажировок
+            </a>
+        </div>
+
+        <div id="vacancyContentGrid" class="page-grid-2">
             <!-- Левая колонка -->
             <div class="stack-col">
                 <section class="panel-card">
                     <div class="row-between mb-5">
                         <div class="badges-group">
-                            <span id="vacCategory" class="tag-pill">IT</span>
-                            <span id="vacFormat" class="tag-pill">Удаленно</span>
+                            <span id="vacCategory" class="tag-pill">Загрузка...</span>
+                            <span id="vacFormat" class="tag-pill">...</span>
                             <span class="tag-pill">Без коммерческого опыта</span>
                         </div>
 
@@ -68,13 +77,13 @@
                                 Проверено
                             </span>
                             <span id="vacRating" class="inline-flex items-center gap-1 bg-zinc-950 text-orange-400 text-xs font-bold px-2.5 py-1 rounded-full border border-zinc-800">
-                                ★ 4.9
+                                ★ 5.0
                             </span>
                         </div>
                     </div>
 
-                    <h1 id="vacTitle" class="text-2xl md:text-3xl font-bold text-white mb-2">Junior Frontend-разработчик (стажер)</h1>
-                    <p id="vacCompany" class="text-base font-semibold text-sky-400">Т-Банк Образование</p>
+                    <h1 id="vacTitle" class="text-2xl md:text-3xl font-bold text-white mb-2">Загрузка стажировки...</h1>
+                    <p id="vacCompany" class="text-base font-semibold text-sky-400">...</p>
 
                     <hr class="divider-line">
 
@@ -82,7 +91,7 @@
                         <div>
                             <h2 class="text-lg font-bold text-zinc-100 mb-2">Чем предстоит заниматься</h2>
                             <p id="vacTasks" class="text-sm text-zinc-400 leading-relaxed">
-                                Верстка интерфейсов личного кабинета на HTML/CSS, работа с наставником, участие в командных созвонах и исправление багов на реальном продукте без бессмысленной рутины.
+                                Загружаем описание задач...
                             </p>
                         </div>
 
@@ -119,24 +128,8 @@
                     </div>
 
                     <div id="reviewsList" class="stack-sm">
-                        <div class="sub-card">
-                            <div class="row-between mb-2">
-                                <span class="text-sm font-semibold text-zinc-200">Иван Петров, МГТУ им. Баумана</span>
-                                <span class="text-xs font-bold text-orange-400">★ 5.0</span>
-                            </div>
-                            <p class="text-xs text-zinc-400 leading-relaxed">
-                                Проходил стажировку 2 месяца. Зарплату выплатили вовремя, наставник реально уделял время и делал ревью кода. Никакой бесплатной рутины не было.
-                            </p>
-                        </div>
-
-                        <div class="sub-card">
-                            <div class="row-between mb-2">
-                                <span class="text-sm font-semibold text-zinc-200">Анна Смирнова, НИУ ВШЭ</span>
-                                <span class="text-xs font-bold text-orange-400">★ 4.8</span>
-                            </div>
-                            <p class="text-xs text-zinc-400 leading-relaxed">
-                                Отличный первый опыт, удалось спокойно совмещать с учебой на 3 курсе. После окончания стажировки предложили остаться в команде.
-                            </p>
+                        <div class="sub-card text-center text-xs text-zinc-500">
+                            Загружаем отзывы о компании...
                         </div>
                     </div>
                 </section>
@@ -146,12 +139,12 @@
             <aside class="panel-card stack-col">
                 <div>
                     <p class="text-xs uppercase tracking-wider text-zinc-500 font-semibold mb-1.5">Оплата стажировки</p>
-                    <p id="vacSalary" class="text-2xl font-extrabold text-orange-400">45 000 ₽ / мес</p>
+                    <p id="vacSalary" class="text-2xl font-extrabold text-orange-400">...</p>
                 </div>
 
                 <div class="sub-card">
                     <p class="text-xs text-zinc-500 mb-1">Ваш наставник</p>
-                    <p id="vacMentor" class="text-sm font-semibold text-zinc-200">Алексей Смирнов, Senior Frontend</p>
+                    <p id="vacMentor" class="text-sm font-semibold text-zinc-200">...</p>
                 </div>
 
                 <hr class="border-zinc-800">
@@ -179,7 +172,7 @@
                         <input id="appContact" type="text" required placeholder="@username или +7..." class="form-field">
                     </div>
 
-                    <button type="submit" class="btn-ghost-orange w-full py-3 rounded-xl text-sm font-semibold cursor-pointer mt-1">
+                    <button id="applySubmitBtn" type="submit" class="btn-ghost-orange w-full py-3 rounded-xl text-sm font-semibold cursor-pointer mt-1">
                         Отправить отклик
                     </button>
                 </form>
@@ -190,51 +183,216 @@
     <!-- Уведомление -->
     <div id="toast" class="hidden fixed bottom-5 right-5 bg-zinc-900 text-zinc-200 px-6 py-3.5 rounded-xl shadow-2xl font-medium z-50 border border-zinc-700 border-l-4 border-l-orange-500"></div>
 
+    <script src="supabase.js"></script>
     <script>
-        const demoVacancies = {
-            1: {
-                title: "Junior Frontend-разработчик (стажер)",
-                company_name: "Т-Банк Образование",
-                category: "IT",
-                format: "Удаленно",
-                salary: "45 000 ₽ / мес",
-                tasks: "Верстка интерфейсов личного кабинета на HTML/CSS, работа с наставником, участие в командных созвонах и исправление багов на реальном продукте без бессмысленной рутины.",
-                mentor: "Алексей Смирнов, Senior Frontend",
-                rating: "4.9"
-            },
-            2: {
-                title: "Стажер UI/UX дизайнер",
-                company_name: "Яндекс Практикум",
-                category: "Дизайн",
-                format: "Гибрид",
-                salary: "40 000 ₽ / мес",
-                tasks: "Проектирование макетов страниц в Figma, сборка компонентов для дизайн-системы, проведение коридорных тестов и подготовка спецификаций для разработчиков.",
-                mentor: "Мария Волкова, Product Designer",
-                rating: "4.8"
+        const SUPABASE_URL = 'https://stglxqcvpszjeldyypqe.supabase.co';
+        const SUPABASE_KEY = 'sb_publishable_DcZLxdZbmcIaO0M1WnJzYg_kOA-SvVG';
+        const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+        const currentUser = JSON.parse(localStorage.getItem('stazh_user') || 'null');
+        let appliedIds = new Set(JSON.parse(localStorage.getItem('stazh_applied_ids') || '[]'));
+
+        function initUserUI() {
+            const authBtn = document.getElementById('headerAuthBtn');
+            const postBtn = document.getElementById('headerPostBtn');
+            const navStudent = document.getElementById('navStudentLink');
+            const navCompany = document.getElementById('navCompanyLink');
+
+            if (currentUser) {
+                if (authBtn) {
+                    authBtn.textContent = currentUser.role === 'company' ? 'Кабинет компании' : 'Мой кабинет';
+                    authBtn.href = currentUser.role === 'company' ? 'company.html' : 'cabinet.html';
+                }
+
+                if (currentUser.role === 'company') {
+                    if (navStudent) navStudent.style.display = 'none';
+                    const submitBtn = document.getElementById('applySubmitBtn');
+                    if (submitBtn) {
+                        submitBtn.disabled = true;
+                        submitBtn.textContent = 'Отклики доступны только студентам';
+                        submitBtn.className = 'w-full py-3 rounded-xl text-xs font-medium border border-zinc-800 bg-zinc-950 text-zinc-500 cursor-default mt-1';
+                    }
+                } else {
+                    if (postBtn) postBtn.style.display = 'none';
+                    if (navCompany) navCompany.style.display = 'none';
+
+                    document.getElementById('appStudentName').value = currentUser.name || '';
+                    document.getElementById('appUniversity').value = currentUser.university || '';
+                    document.getElementById('appSkills').value = currentUser.skills || '';
+                    document.getElementById('appContact').value = currentUser.telegram || currentUser.email || '';
+                }
             }
-        };
+        }
 
-        const params = new URLSearchParams(window.location.search);
-        const vacId = params.get("id") || 1;
-        const currentVac = demoVacancies[vacId] || demoVacancies[1];
-
-        document.getElementById("vacTitle").textContent = currentVac.title;
-        document.getElementById("vacCompany").textContent = currentVac.company_name;
-        document.getElementById("vacCategory").textContent = currentVac.category;
-        document.getElementById("vacFormat").textContent = currentVac.format;
-        document.getElementById("vacSalary").textContent = currentVac.salary;
-        document.getElementById("vacTasks").textContent = currentVac.tasks;
-        document.getElementById("vacMentor").textContent = currentVac.mentor;
-        document.getElementById("vacRating").textContent = "★ " + currentVac.rating;
-
-        function submitApplication(event) {
-            event.preventDefault();
+        function showToast(text) {
             const toast = document.getElementById("toast");
-            toast.textContent = `Отклик на «${currentVac.title}» успешно отправлен!`;
+            toast.textContent = text;
             toast.classList.remove("hidden");
-            event.target.reset();
             setTimeout(() => toast.classList.add("hidden"), 4000);
         }
+
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        const params = new URLSearchParams(window.location.search);
+        const vacId = Number(params.get("id"));
+        let currentVac = null;
+
+        function showNotFound() {
+            document.getElementById("vacancyContentGrid").classList.add("hidden");
+            document.getElementById("notFoundBox").classList.remove("hidden");
+        }
+
+        function renderVacancyDetails(vac) {
+            document.title = `${vac.title} — СтажЧестно`;
+            document.getElementById("vacTitle").textContent = vac.title || 'Стажировка';
+            document.getElementById("vacCompany").textContent = vac.company_name || 'Компания';
+            document.getElementById("vacCategory").textContent = vac.category || 'Стажировка';
+            document.getElementById("vacFormat").textContent = vac.format || 'Удаленно';
+            document.getElementById("vacSalary").textContent = vac.salary || 'По договоренности';
+            document.getElementById("vacTasks").textContent = vac.tasks || 'Описание задач уточняется с наставником.';
+            document.getElementById("vacMentor").textContent = vac.mentor || 'Назначается при выходе';
+            document.getElementById("vacRating").textContent = "★ " + (vac.rating || '5.0');
+
+            markAppliedButtonIfNeeded();
+        }
+
+        function markAppliedButtonIfNeeded() {
+            if (currentUser && currentUser.role === 'company') return;
+            const submitBtn = document.getElementById('applySubmitBtn');
+            if (submitBtn && appliedIds.has(vacId)) {
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'Отклик уже отправлен ✓';
+                submitBtn.className = 'w-full py-3 rounded-xl text-sm font-semibold border border-zinc-800 bg-zinc-950 text-sky-400 cursor-default mt-1';
+            }
+        }
+
+        async function loadCompanyReviews(companyName) {
+            const reviewsList = document.getElementById('reviewsList');
+            if (!companyName) return;
+
+            const { data, error } = await db
+                .from('reviews')
+                .select('*')
+                .eq('company_name', companyName)
+                .eq('status', 'approved')
+                .order('created_at', { ascending: false });
+
+            if (error) {
+                reviewsList.innerHTML = `<div class="sub-card text-center text-xs text-zinc-500">Не удалось загрузить отзывы</div>`;
+                return;
+            }
+
+            if (!data || data.length === 0) {
+                reviewsList.innerHTML = `
+                    <div class="sub-card text-center text-xs text-zinc-500">
+                        Проверенных отзывов о компании «${escapeHtml(companyName)}» пока нет. Станьте первым после прохождения стажировки!
+                    </div>`;
+                return;
+            }
+
+            reviewsList.innerHTML = data.map(rev => `
+                <div class="sub-card">
+                    <div class="row-between mb-2">
+                        <span class="text-sm font-semibold text-zinc-200">${escapeHtml(rev.student_name || 'Студент')}</span>
+                        <span class="text-xs font-bold text-orange-400">★ ${Number(rev.rating || 5).toFixed(1)}</span>
+                    </div>
+                    <p class="text-xs text-zinc-400 leading-relaxed">${escapeHtml(rev.review_text)}</p>
+                </div>
+            `).join('');
+        }
+
+        async function initVacancyPage() {
+            initUserUI();
+
+            if (!vacId) {
+                showNotFound();
+                return;
+            }
+
+            const { data, error } = await db
+                .from('internships')
+                .select('*')
+                .eq('id', vacId)
+                .limit(1);
+
+            if (error || !data || data.length === 0) {
+                showNotFound();
+                return;
+            }
+
+            currentVac = data[0];
+
+            if (currentUser && currentUser.role !== 'company') {
+                const contact = currentUser.telegram || currentUser.email;
+                const { data: appData } = await db
+                    .from('applications')
+                    .select('id')
+                    .eq('internship_id', vacId)
+                    .or(`student_name.eq."${currentUser.name}",contact.eq."${contact}"`)
+                    .limit(1);
+
+                if (appData && appData.length > 0) {
+                    appliedIds.add(vacId);
+                    localStorage.setItem('stazh_applied_ids', JSON.stringify([...appliedIds]));
+                }
+            }
+
+            renderVacancyDetails(currentVac);
+            await loadCompanyReviews(currentVac.company_name);
+        }
+
+        async function submitApplication(event) {
+            event.preventDefault();
+
+            if (!currentVac) return;
+            if (currentUser && currentUser.role === 'company') {
+                showToast("Работодатели не могут откликаться на стажировки");
+                return;
+            }
+
+            const studentName = document.getElementById('appStudentName').value.trim();
+            const university = document.getElementById('appUniversity').value.trim();
+            const skills = document.getElementById('appSkills').value.trim();
+            const contact = document.getElementById('appContact').value.trim();
+            const submitBtn = document.getElementById('applySubmitBtn');
+
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'Отправка...';
+            }
+
+            const { error } = await db.from('applications').insert([{
+                internship_id: vacId,
+                student_name: studentName,
+                university: university,
+                skills: skills,
+                contact: contact,
+                status: 'new'
+            }]);
+
+            if (error) {
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'Отправить отклик';
+                }
+                showToast("Ошибка при отправке: " + error.message);
+                return;
+            }
+
+            appliedIds.add(vacId);
+            localStorage.setItem('stazh_applied_ids', JSON.stringify([...appliedIds]));
+            markAppliedButtonIfNeeded();
+            showToast(`Отклик на «${currentVac.title}» успешно отправлен!`);
+        }
+
+        initVacancyPage();
     </script>
 </body>
 </html>

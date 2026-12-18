@@ -25,17 +25,17 @@
 
                 <nav class="hidden md:flex space-x-6 text-sm font-medium">
                     <a href="index.html" class="text-orange-400 font-semibold">Стажировки</a>
-                    <a href="cabinet.html" class="nav-link-sky">Кабинет студента</a>
-                    <a href="company.html" class="nav-link-sky">Работодателям</a>
+                    <a id="navStudentLink" href="cabinet.html" class="nav-link-sky">Кабинет студента</a>
+                    <a id="navCompanyLink" href="company.html" class="nav-link-sky">Работодателям</a>
                     <a href="moderator.html" class="nav-link-orange">Модерация</a>
                 </nav>
             </div>
 
             <div class="flex items-center space-x-3">
-                <a href="company.html" class="hidden sm:inline-block btn-ghost-sky px-3.5 py-2 rounded-xl text-sm font-medium">
+                <a id="headerPostBtn" href="company.html" class="hidden sm:inline-block btn-ghost-sky px-3.5 py-2 rounded-xl text-sm font-medium">
                     Разместить стажировку
                 </a>
-                <a href="auth.html" class="btn-ghost-orange px-4 py-2 rounded-xl text-sm font-medium">
+                <a id="headerAuthBtn" href="auth.html" class="btn-ghost-orange px-4 py-2 rounded-xl text-sm font-medium">
                     Войти
                 </a>
             </div>
@@ -61,11 +61,16 @@
                 </button>
             </div>
 
-            <div class="flex flex-wrap items-center gap-2 mt-3 text-xs text-zinc-500">
-                <span>Популярное:</span>
-                <button onclick="quickSearch('Frontend')" class="btn-ghost-sky px-3 py-1 rounded-full cursor-pointer">Frontend без опыта</button>
-                <button onclick="quickSearch('Аналитик')" class="btn-ghost-orange px-3 py-1 rounded-full cursor-pointer">Аналитик</button>
-                <button onclick="quickSearch('Дизайн')" class="btn-ghost-sky px-3 py-1 rounded-full cursor-pointer">UI/UX Дизайн</button>
+            <div class="flex flex-wrap items-center justify-between gap-2 mt-3 text-xs text-zinc-500">
+                <div class="flex flex-wrap items-center gap-2">
+                    <span>Популярное:</span>
+                    <button onclick="quickSearch('Frontend')" class="btn-ghost-sky px-3 py-1 rounded-full cursor-pointer">Frontend без опыта</button>
+                    <button onclick="quickSearch('Аналитик')" class="btn-ghost-orange px-3 py-1 rounded-full cursor-pointer">Аналитик</button>
+                    <button onclick="quickSearch('Дизайн')" class="btn-ghost-sky px-3 py-1 rounded-full cursor-pointer">UI/UX Дизайн</button>
+                </div>
+                <button id="resetFiltersBtn" onclick="resetFilters()" class="hidden text-zinc-400 hover:text-orange-400 transition cursor-pointer">
+                    Сбросить фильтры ✕
+                </button>
             </div>
         </div>
     </section>
@@ -100,6 +105,12 @@
                     <span>В офисе</span>
                 </label>
             </div>
+
+            <div class="mt-6">
+                <button onclick="resetFilters(); toggleFilters();" class="btn-ghost-sky w-full py-2.5 rounded-xl text-xs font-semibold cursor-pointer">
+                    Сбросить все фильтры
+                </button>
+            </div>
         </div>
 
         <div class="standard-box">
@@ -115,7 +126,7 @@
 
     <!-- Основной контент -->
     <main class="full-fluid py-8 flex-1">
-        <div class="catalog-header">
+        <div class="catalog-header flex-wrap gap-3">
             <div class="catalog-title-group">
                 <button onclick="toggleFilters()" class="btn-ghost-sky filter-toggle-btn">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -125,7 +136,15 @@
                 </button>
                 <h1 class="text-xl md:text-2xl font-bold text-white">Оплачиваемые стажировки для студентов</h1>
             </div>
-            <span id="countLabel" class="text-sm font-medium text-zinc-400">Загрузка...</span>
+
+            <div class="flex items-center gap-3">
+                <select id="sortSelect" onchange="renderCards()" class="bg-zinc-900 border border-zinc-800 text-zinc-300 text-xs font-medium px-3 py-2 rounded-xl outline-none cursor-pointer">
+                    <option value="newest">Сначала новые</option>
+                    <option value="rating">По рейтингу компании</option>
+                    <option value="salary">По размеру оплаты</option>
+                </select>
+                <span id="countLabel" class="text-sm font-medium text-zinc-400">Загрузка...</span>
+            </div>
         </div>
 
         <div id="internshipsGrid" class="w-full space-y-5">
@@ -134,6 +153,52 @@
             </div>
         </div>
     </main>
+
+    <!-- Модальное окно отклика -->
+    <div id="applyModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4" style="background: rgba(9, 9, 11, 0.82); backdrop-filter: blur(4px);">
+        <div class="panel-card w-full" style="max-width: 480px; position: relative;">
+            <div class="flex justify-between items-start gap-3 mb-4">
+                <div>
+                    <p class="text-xs text-sky-400 font-semibold uppercase tracking-wider mb-1">Быстрый отклик</p>
+                    <h3 id="modalVacancyTitle" class="text-lg font-bold text-white">Название стажировки</h3>
+                </div>
+                <button type="button" onclick="closeApplyModal()" class="btn-ghost-orange px-2.5 py-1 rounded-lg text-xs cursor-pointer">✕</button>
+            </div>
+
+            <form id="applyForm" onsubmit="submitApplication(event)" class="form-stack">
+                <input type="hidden" id="modalInternshipId">
+
+                <div class="field-group">
+                    <label class="text-xs text-zinc-400">Ваше ФИО *</label>
+                    <input id="applyName" type="text" required placeholder="Иванов Иван Иванович" class="form-field">
+                </div>
+
+                <div class="field-group">
+                    <label class="text-xs text-zinc-400">ВУЗ и курс *</label>
+                    <input id="applyUniversity" type="text" required placeholder="Например, МГТУ им. Баумана, 3 курс" class="form-field">
+                </div>
+
+                <div class="field-group">
+                    <label class="text-xs text-zinc-400">Ключевые навыки и стек</label>
+                    <input id="applySkills" type="text" placeholder="HTML, CSS, JS, Figma, Python..." class="form-field">
+                </div>
+
+                <div class="field-group">
+                    <label class="text-xs text-zinc-400">Telegram или телефон для связи *</label>
+                    <input id="applyContact" type="text" required placeholder="@username" class="form-field">
+                </div>
+
+                <div class="flex items-center justify-end gap-3" style="margin-top: 8px;">
+                    <button type="button" onclick="closeApplyModal()" class="btn-ghost-sky px-4 py-2.5 rounded-xl text-sm font-medium cursor-pointer">
+                        Отмена
+                    </button>
+                    <button id="applySubmitBtn" type="submit" class="btn-ghost-orange px-6 py-2.5 rounded-xl text-sm font-semibold cursor-pointer">
+                        Отправить отклик
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
 
     <!-- Уведомление -->
     <div id="toast" class="hidden fixed bottom-5 right-5 bg-zinc-900 text-zinc-200 px-6 py-3.5 rounded-xl shadow-2xl font-medium z-50 border border-zinc-700 border-l-4 border-l-orange-500"></div>
