@@ -260,6 +260,7 @@
 
             if (mode === 'login') {
                 const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+                const password = document.getElementById('loginPassword').value;
                 const btn = document.getElementById('loginSubmitBtn');
 
                 if (btn) {
@@ -289,12 +290,21 @@
                 }
 
                 const user = data[0];
+
+                if (user.password && user.password !== password) {
+                    showToast("Неверный пароль!");
+                    return;
+                }
+
+                const safeUser = { ...user };
+                delete safeUser.password;
+
                 localStorage.removeItem('stazh_applied_ids');
-                localStorage.setItem('stazh_user', JSON.stringify(user));
-                showToast(`С возвращением, ${user.name}!`);
+                localStorage.setItem('stazh_user', JSON.stringify(safeUser));
+                showToast(`С возвращением, ${safeUser.name}!`);
 
                 setTimeout(() => {
-                    window.location.href = getRedirectByRole(user.role);
+                    window.location.href = getRedirectByRole(safeUser.role);
                 }, 900);
 
             } else {
@@ -304,6 +314,7 @@
                 const university = role === 'student' ? document.getElementById('regUniversity').value.trim() : '';
                 const skills = role === 'student' ? document.getElementById('regSkills').value.trim() : '';
                 const telegram = document.getElementById('regTelegram').value.trim();
+                const password = document.getElementById('regPassword').value;
                 const btn = document.getElementById('registerSubmitBtn');
 
                 if (btn) {
@@ -343,7 +354,8 @@
                         name: name,
                         university: university,
                         skills: skills,
-                        telegram: telegram
+                        telegram: telegram,
+                        password: password
                     }])
                     .select();
 
@@ -357,7 +369,9 @@
                     return;
                 }
 
-                const createdUser = data && data[0] ? data[0] : { email, role, name, university, skills, telegram };
+                const createdUser = data && data[0] ? { ...data[0] } : { email, role, name, university, skills, telegram };
+                delete createdUser.password;
+
                 localStorage.removeItem('stazh_applied_ids');
                 localStorage.setItem('stazh_user', JSON.stringify(createdUser));
                 showToast("Аккаунт создан! Перенаправляем...");
