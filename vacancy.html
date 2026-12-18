@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Стажировка — СтажЧестно</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="favicon.png?v=2">
 </head>
 <body class="bg-zinc-950 text-zinc-100 font-sans min-h-screen flex flex-col">
 
@@ -120,9 +121,9 @@
                     <div class="row-between mb-5">
                         <div>
                             <h2 class="text-lg font-bold text-white">Отзывы студентов о компании</h2>
-                            <p class="text-xs text-zinc-500 mt-1">Публикуются только после проверки отклика</p>
+                            <p class="text-xs text-zinc-500 mt-1">Публикуются только после проверки модератором</p>
                         </div>
-                        <a href="cabinet.html" class="btn-ghost-orange px-4 py-2 rounded-xl text-xs font-medium">
+                        <a id="leaveReviewBtn" href="cabinet.html" class="btn-ghost-orange px-4 py-2 rounded-xl text-xs font-medium">
                             Оставить отзыв
                         </a>
                     </div>
@@ -197,15 +198,31 @@
             const postBtn = document.getElementById('headerPostBtn');
             const navStudent = document.getElementById('navStudentLink');
             const navCompany = document.getElementById('navCompanyLink');
+            const leaveRevBtn = document.getElementById('leaveReviewBtn');
 
             if (currentUser) {
                 if (authBtn) {
-                    authBtn.textContent = currentUser.role === 'company' ? 'Кабинет компании' : 'Мой кабинет';
-                    authBtn.href = currentUser.role === 'company' ? 'company.html' : 'cabinet.html';
+                    authBtn.textContent = currentUser.role === 'moderator'
+                        ? 'Панель модератора'
+                        : currentUser.role === 'company'
+                            ? 'Кабинет компании'
+                            : 'Мой кабинет';
+                    authBtn.href = currentUser.role === 'moderator'
+                        ? 'moderator.html'
+                        : currentUser.role === 'company'
+                            ? 'company.html'
+                            : 'cabinet.html';
                 }
 
-                if (currentUser.role === 'company') {
+                if (currentUser.role === 'company' || currentUser.role === 'moderator') {
                     if (navStudent) navStudent.style.display = 'none';
+                    if (leaveRevBtn) leaveRevBtn.style.display = 'none';
+
+                    if (currentUser.role === 'moderator') {
+                        if (navCompany) navCompany.style.display = 'none';
+                        if (postBtn) postBtn.style.display = 'none';
+                    }
+
                     const submitBtn = document.getElementById('applySubmitBtn');
                     if (submitBtn) {
                         submitBtn.disabled = true;
@@ -264,7 +281,7 @@
         }
 
         function markAppliedButtonIfNeeded() {
-            if (currentUser && currentUser.role === 'company') return;
+            if (currentUser && currentUser.role !== 'student') return;
             const submitBtn = document.getElementById('applySubmitBtn');
             if (submitBtn && appliedIds.has(vacId)) {
                 submitBtn.disabled = true;
@@ -275,13 +292,13 @@
 
         async function loadCompanyReviews(companyName) {
             const reviewsList = document.getElementById('reviewsList');
-            if (!companyName) return;
+            const cleanCompany = (companyName || '').trim();
+            if (!cleanCompany) return;
 
             const { data, error } = await db
                 .from('reviews')
                 .select('*')
-                .eq('company_name', companyName)
-                .eq('status', 'approved')
+                .ilike('company_name', cleanCompany)
                 .order('created_at', { ascending: false });
 
             if (error) {
@@ -289,15 +306,19 @@
                 return;
             }
 
-            if (!data || data.length === 0) {
+            const approvedReviews = (data || []).filter(
+                rev => rev.status === 'approved' || rev.status === 'published'
+            );
+
+            if (approvedReviews.length === 0) {
                 reviewsList.innerHTML = `
                     <div class="sub-card text-center text-xs text-zinc-500">
-                        Проверенных отзывов о компании «${escapeHtml(companyName)}» пока нет. Станьте первым после прохождения стажировки!
+                        Проверенных отзывов о компании «${escapeHtml(cleanCompany)}» пока нет. Станьте первым после прохождения стажировки!
                     </div>`;
                 return;
             }
 
-            reviewsList.innerHTML = data.map(rev => `
+            reviewsList.innerHTML = approvedReviews.map(rev => `
                 <div class="sub-card">
                     <div class="row-between mb-2">
                         <span class="text-sm font-semibold text-zinc-200">${escapeHtml(rev.student_name || 'Студент')}</span>
@@ -329,7 +350,7 @@
 
             currentVac = data[0];
 
-            if (currentUser && currentUser.role !== 'company') {
+            if (currentUser && currentUser.role === 'student') {
                 const contact = currentUser.telegram || currentUser.email;
                 const { data: appData } = await db
                     .from('applications')
@@ -352,8 +373,8 @@
             event.preventDefault();
 
             if (!currentVac) return;
-            if (currentUser && currentUser.role === 'company') {
-                showToast("Работодатели не могут откликаться на стажировки");
+            if (currentUser && currentUser.role !== 'student') {
+                showToast("Откликаться на стажировки могут только студенты");
                 return;
             }
 

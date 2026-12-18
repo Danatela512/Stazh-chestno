@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Кабинет студента — СтажЧестно</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="favicon.png?v=2">
 </head>
 <body class="bg-zinc-950 text-zinc-100 font-sans min-h-screen flex flex-col">
 
@@ -44,93 +45,105 @@
 
     <!-- Основной контент -->
     <main class="full-fluid py-8 flex-1">
-        <div style="margin-bottom: 24px;">
-            <h1 class="text-2xl md:text-3xl font-bold text-white" style="margin-bottom: 6px;">Кабинет студента</h1>
-            <p class="text-sm text-zinc-400">Отслеживайте статусы своих откликов и делитесь честными отзывами после прохождения стажировки</p>
+        <!-- Блокировка, если зашел работодатель или модератор -->
+        <div id="notStudentBox" class="hidden panel-card text-center" style="max-width: 480px; margin: 40px auto;">
+            <h2 class="text-xl font-bold text-white mb-2">Раздел только для студентов</h2>
+            <p class="text-sm text-zinc-400 mb-5">Отклики на стажировки и публикация отзывов о компаниях доступны только из аккаунта студента.</p>
+            <a id="backToOwnCabinetBtn" href="company.html" class="btn-ghost-orange inline-block px-6 py-2.5 rounded-xl text-sm font-semibold">
+                Перейти в свой кабинет
+            </a>
         </div>
 
-        <div class="page-grid-2">
-            <!-- Левая колонка: профиль и отклики студента -->
-            <div class="stack-col">
-                <!-- Мини-карточка профиля -->
-                <section class="panel-card">
-                    <div class="row-between gap-3">
-                        <div>
-                            <h2 id="profileName" class="text-lg font-bold text-white" style="margin-bottom: 4px;">Вы не вошли в аккаунт</h2>
-                            <p id="profileMeta" class="text-xs text-zinc-400">Авторизуйтесь, чтобы видеть свои отклики и управлять отзывами</p>
-                        </div>
-                        <div class="badges-group shrink-0">
-                            <span id="profileBadge" class="tag-pill">Гость</span>
-                            <a id="loginPromptBtn" href="auth.html" class="btn-ghost-orange px-3.5 py-1.5 rounded-xl text-xs font-semibold">
-                                Войти
-                            </a>
-                            <button id="logoutBtn" type="button" onclick="logoutUser()" class="btn-ghost-orange px-3 py-1.5 rounded-xl text-xs font-medium cursor-pointer" style="display: none;">
-                                Выйти
-                            </button>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- Мои отклики (таблица applications) -->
-                <section class="panel-card">
-                    <div class="row-between" style="margin-bottom: 20px;">
-                        <h2 class="text-lg font-bold text-white">Мои отклики на стажировки</h2>
-                        <span id="applicationsCount" class="text-xs text-zinc-400">Загрузка...</span>
-                    </div>
-
-                    <div id="myApplicationsList" class="stack-sm">
-                        <p class="text-xs text-zinc-400">Загружаем ваши отклики из базы...</p>
-                    </div>
-                </section>
-
-                <!-- Мои отправленные отзывы -->
-                <section class="panel-card">
-                    <h2 class="text-lg font-bold text-white" style="margin-bottom: 16px;">Мои отзывы о работодателях</h2>
-                    <div id="myReviewsList" class="stack-sm">
-                        <p class="text-xs text-zinc-400">Загружаем отзывы...</p>
-                    </div>
-                </section>
+        <div id="studentCabinetContent">
+            <div style="margin-bottom: 24px;">
+                <h1 class="text-2xl md:text-3xl font-bold text-white" style="margin-bottom: 6px;">Кабинет студента</h1>
+                <p class="text-sm text-zinc-400">Отслеживайте статусы своих откликов и делитесь честными отзывами после прохождения стажировки</p>
             </div>
 
-            <!-- Правая колонка: форма добавления отзыва (таблица reviews) -->
-            <aside class="panel-card">
-                <form id="reviewForm" onsubmit="submitReview(event)" class="form-stack">
-                    <div>
-                        <h2 class="text-lg font-bold text-white" style="margin-bottom: 4px;">Оставить честный отзыв</h2>
-                        <p class="text-xs text-zinc-500">Оцените компанию после практики: заплатили ли вовремя и был ли наставник</p>
-                    </div>
+            <div class="page-grid-2">
+                <!-- Левая колонка: профиль и отклики студента -->
+                <div class="stack-col">
+                    <!-- Мини-карточка профиля -->
+                    <section class="panel-card">
+                        <div class="row-between gap-3">
+                            <div>
+                                <h2 id="profileName" class="text-lg font-bold text-white" style="margin-bottom: 4px;">Вы не вошли в аккаунт</h2>
+                                <p id="profileMeta" class="text-xs text-zinc-400">Авторизуйтесь, чтобы видеть свои отклики и управлять отзывами</p>
+                            </div>
+                            <div class="badges-group shrink-0">
+                                <span id="profileBadge" class="tag-pill">Гость</span>
+                                <a id="loginPromptBtn" href="auth.html" class="btn-ghost-orange px-3.5 py-1.5 rounded-xl text-xs font-semibold">
+                                    Войти
+                                </a>
+                                <button id="logoutBtn" type="button" onclick="logoutUser()" class="btn-ghost-orange px-3 py-1.5 rounded-xl text-xs font-medium cursor-pointer" style="display: none;">
+                                    Выйти
+                                </button>
+                            </div>
+                        </div>
+                    </section>
 
-                    <div class="field-group">
-                        <label class="text-xs text-zinc-400">Компания *</label>
-                        <input id="revCompany" type="text" required placeholder="Название компании" class="form-field">
-                    </div>
+                    <!-- Мои отклики (таблица applications) -->
+                    <section class="panel-card">
+                        <div class="row-between" style="margin-bottom: 20px;">
+                            <h2 class="text-lg font-bold text-white">Мои отклики на стажировки</h2>
+                            <span id="applicationsCount" class="text-xs text-zinc-400">Загрузка...</span>
+                        </div>
 
-                    <div class="field-group">
-                        <label class="text-xs text-zinc-400">Ваше имя и ВУЗ *</label>
-                        <input id="revStudent" type="text" required placeholder="Иван Иванов, МГТУ им. Баумана" class="form-field">
-                    </div>
+                        <div id="myApplicationsList" class="stack-sm">
+                            <p class="text-xs text-zinc-400">Загружаем ваши отклики из базы...</p>
+                        </div>
+                    </section>
 
-                    <div class="field-group">
-                        <label class="text-xs text-zinc-400">Оценка стажировки *</label>
-                        <select id="revRating" class="form-field cursor-pointer">
-                            <option value="5">5 — Отлично (всё честно, платили и обучали)</option>
-                            <option value="4">4 — Хорошо (были мелкие недочеты)</option>
-                            <option value="3">3 — Средне (мало внимания наставника)</option>
-                            <option value="2">2 — Плохо (много рутины, задержка оплаты)</option>
-                            <option value="1">1 — Обман (не заплатили или не было обучения)</option>
-                        </select>
-                    </div>
+                    <!-- Мои отправленные отзывы -->
+                    <section class="panel-card">
+                        <h2 class="text-lg font-bold text-white" style="margin-bottom: 16px;">Мои отзывы о работодателях</h2>
+                        <div id="myReviewsList" class="stack-sm">
+                            <p class="text-xs text-zinc-400">Загружаем отзывы...</p>
+                        </div>
+                    </section>
+                </div>
 
-                    <div class="field-group">
-                        <label class="text-xs text-zinc-400">Ваш отзыв *</label>
-                        <textarea id="revText" rows="4" required placeholder="Расскажите, какие задачи вы выполняли, помог ли наставник и выполнила ли компания обещания по оплате..." class="form-field"></textarea>
-                    </div>
+                <!-- Правая колонка: форма добавления отзыва (таблица reviews) -->
+                <aside class="panel-card">
+                    <form id="reviewForm" onsubmit="submitReview(event)" class="form-stack">
+                        <div>
+                            <h2 class="text-lg font-bold text-white" style="margin-bottom: 4px;">Оставить честный отзыв</h2>
+                            <p class="text-xs text-zinc-500">Оцените компанию после практики: заплатили ли вовремя и был ли наставник</p>
+                        </div>
 
-                    <button id="reviewSubmitBtn" type="submit" class="btn-ghost-orange w-full py-3 rounded-xl text-sm font-semibold cursor-pointer" style="margin-top: 6px;">
-                        Отправить отзыв на проверку
-                    </button>
-                </form>
-            </aside>
+                        <div class="field-group">
+                            <label class="text-xs text-zinc-400">Компания *</label>
+                            <input id="revCompany" list="companiesDatalist" type="text" required placeholder="Выберите из списка или введите название" class="form-field">
+                            <datalist id="companiesDatalist"></datalist>
+                        </div>
+
+                        <div class="field-group">
+                            <label class="text-xs text-zinc-400">Ваше имя и ВУЗ *</label>
+                            <input id="revStudent" type="text" required placeholder="Иван Иванов, МГТУ им. Баумана" class="form-field">
+                        </div>
+
+                        <div class="field-group">
+                            <label class="text-xs text-zinc-400">Оценка стажировки *</label>
+                            <select id="revRating" class="form-field cursor-pointer">
+                                <option value="5">5 — Отлично (всё честно, платили и обучали)</option>
+                                <option value="4">4 — Хорошо (были мелкие недочеты)</option>
+                                <option value="3">3 — Средне (мало внимания наставника)</option>
+                                <option value="2">2 — Плохо (много рутины, задержка оплаты)</option>
+                                <option value="1">1 — Обман (не заплатили или не было обучения)</option>
+                            </select>
+                        </div>
+
+                        <div class="field-group">
+                            <label class="text-xs text-zinc-400">Ваш отзыв *</label>
+                            <textarea id="revText" rows="4" required placeholder="Расскажите, какие задачи вы выполняли, помог ли наставник и выполнила ли компания обещания по оплате..." class="form-field"></textarea>
+                        </div>
+
+                        <button id="reviewSubmitBtn" type="submit" class="btn-ghost-orange w-full py-3 rounded-xl text-sm font-semibold cursor-pointer" style="margin-top: 6px;">
+                            Отправить отзыв на проверку
+                        </button>
+                    </form>
+                </aside>
+            </div>
         </div>
     </main>
 
@@ -167,7 +180,6 @@
             window.location.href = 'auth.html';
         }
 
-        // 1. Заполняем блок профиля из localStorage
         function initProfile() {
             const profileName = document.getElementById("profileName");
             const profileMeta = document.getElementById("profileMeta");
@@ -192,7 +204,15 @@
             if (loginPromptBtn) loginPromptBtn.style.display = "none";
             logoutBtn.style.display = "inline-block";
 
-            if (savedUser.role === 'company') {
+            if (savedUser.role === 'moderator') {
+                if (navStudent) navStudent.style.display = "none";
+                if (navCompany) navCompany.style.display = "none";
+                if (postBtn) postBtn.style.display = "none";
+                if (headerAuthBtn) {
+                    headerAuthBtn.textContent = "Панель модератора";
+                    headerAuthBtn.href = "moderator.html";
+                }
+            } else if (savedUser.role === 'company') {
                 if (navStudent) navStudent.style.display = "none";
                 if (headerAuthBtn) {
                     headerAuthBtn.textContent = "Кабинет компании";
@@ -225,8 +245,19 @@
             return `<span class="status-pending">На рассмотрении</span>`;
         }
 
-        // 2. Загрузка откликов студента из Supabase
-        async function loadMyApplications() {
+        async function loadCompaniesDatalist() {
+            const { data: allInternships } = await db.from('internships').select('*');
+            const uniqueCompanies = [
+                ...new Set((allInternships || []).map(i => (i.company_name || '').trim()).filter(Boolean))
+            ];
+            const datalist = document.getElementById('companiesDatalist');
+            if (datalist) {
+                datalist.innerHTML = uniqueCompanies.map(name => `<option value="${escapeHtml(name)}">`).join('');
+            }
+            return allInternships || [];
+        }
+
+        async function loadMyApplications(allInternships) {
             const list = document.getElementById("myApplicationsList");
             const countEl = document.getElementById("applicationsCount");
 
@@ -271,7 +302,6 @@
                 return;
             }
 
-            const { data: allInternships } = await db.from('internships').select('*');
             const internshipsMap = {};
             (allInternships || []).forEach(item => {
                 internshipsMap[String(item.id)] = item;
@@ -303,7 +333,6 @@
             }).join("");
         }
 
-        // 3. Загрузка отзывов студента из Supabase
         async function loadMyReviews() {
             const list = document.getElementById("myReviewsList");
 
@@ -354,9 +383,13 @@
             }).join("");
         }
 
-        // 4. Отправка нового отзыва в таблицу reviews
         async function submitReview(event) {
             event.preventDefault();
+
+            if (!savedUser || savedUser.role !== 'student') {
+                showToast("Оставлять отзывы могут только авторизованные студенты");
+                return;
+            }
 
             const company = document.getElementById("revCompany").value.trim();
             const student = document.getElementById("revStudent").value.trim();
@@ -406,21 +439,34 @@
                 </div>
             `;
 
-            if (savedUser) {
-                list.insertAdjacentHTML("afterbegin", reviewHTML);
-            }
+            list.insertAdjacentHTML("afterbegin", reviewHTML);
 
             showToast(`Отзыв о компании «${company}» отправлен на модерацию!`);
             event.target.reset();
-
-            if (savedUser) {
-                document.getElementById("revStudent").value = [savedUser.name, savedUser.university].filter(Boolean).join(", ");
-            }
+            document.getElementById("revStudent").value = [savedUser.name, savedUser.university].filter(Boolean).join(", ");
         }
 
-        initProfile();
-        loadMyApplications();
-        loadMyReviews();
+        async function initCabinetPage() {
+            initProfile();
+
+            if (savedUser && savedUser.role !== 'student') {
+                document.getElementById('studentCabinetContent').classList.add('hidden');
+                const notStudentBox = document.getElementById('notStudentBox');
+                const backBtn = document.getElementById('backToOwnCabinetBtn');
+                if (backBtn) {
+                    backBtn.href = savedUser.role === 'moderator' ? 'moderator.html' : 'company.html';
+                    backBtn.textContent = savedUser.role === 'moderator' ? 'Перейти в панель модератора' : 'Перейти в кабинет компании';
+                }
+                if (notStudentBox) notStudentBox.classList.remove('hidden');
+                return;
+            }
+
+            const allInternships = await loadCompaniesDatalist();
+            await loadMyApplications(allInternships);
+            await loadMyReviews();
+        }
+
+        initCabinetPage();
     </script>
 </body>
 </html>

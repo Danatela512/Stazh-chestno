@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Работодателям — СтажЧестно</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="favicon.png?v=2">
 </head>
 <body class="bg-zinc-950 text-zinc-100 font-sans min-h-screen flex flex-col">
 
@@ -254,7 +255,7 @@
             }
 
             companyVacancies = (data || []).filter(item =>
-                savedUser.name && (item.company_name || "").toLowerCase() === savedUser.name.toLowerCase()
+                savedUser.name && (item.company_name || "").trim().toLowerCase() === savedUser.name.trim().toLowerCase()
             );
 
             countEl.textContent = `Всего: ${companyVacancies.length}`;
@@ -324,9 +325,21 @@
                 const job = jobsMap[String(app.internship_id)];
                 const jobTitle = job ? `${escapeHtml(job.title)} (${escapeHtml(job.company_name)})` : `Стажировка #${app.internship_id}`;
 
-                let statusBadge = `<span class="status-pending">Новый отклик</span>`;
-                if (app.status === 'invited') statusBadge = `<span class="status-published">Приглашён</span>`;
-                if (app.status === 'rejected') statusBadge = `<span class="tag-pill" style="color: #f87171;">Отказ</span>`;
+                const isInvited = app.status === 'invited' || app.status === 'approved' || app.status === 'accepted';
+                const statusBadge = isInvited
+                    ? `<span class="status-published">Приглашён на созвон</span>`
+                    : `<span class="status-pending">Новый отклик</span>`;
+
+                const actionsHtml = isInvited
+                    ? `<p class="text-xs text-sky-400" style="margin-top: 8px;">✓ Решение принято: кандидат приглашён на созвон</p>`
+                    : `<div style="display: flex; gap: 8px; margin-top: 10px;">
+                            <button type="button" onclick="inviteCandidate(${app.id}, this)" class="btn-ghost-sky px-3.5 py-1.5 rounded-xl text-xs font-semibold cursor-pointer">
+                                Пригласить
+                            </button>
+                            <button type="button" onclick="rejectAndDeleteApp(${app.id}, this)" class="btn-ghost-orange px-3.5 py-1.5 rounded-xl text-xs font-semibold cursor-pointer">
+                                Отклонить и удалить
+                            </button>
+                       </div>`;
 
                 return `
                     <div class="sub-card">
@@ -336,33 +349,49 @@
                         </div>
                         <p class="text-xs text-sky-400" style="margin-bottom: 6px;">Вакансия: ${jobTitle}</p>
                         <p class="text-xs text-zinc-400" style="margin-bottom: 6px;">ВУЗ: ${escapeHtml(app.university || 'Не указан')} • Контакт: <strong class="text-zinc-200">${escapeHtml(app.contact)}</strong></p>
-                        ${app.skills ? `<p class="text-xs text-zinc-500" style="margin-bottom: 10px;">Навыки: ${escapeHtml(app.skills)}</p>` : ''}
-                        <div style="display: flex; gap: 8px; margin-top: 8px;">
-                            <button type="button" onclick="updateAppStatus(${app.id}, 'invited')" class="btn-ghost-sky px-3 py-1.5 rounded-xl text-xs font-semibold cursor-pointer">
-                                Пригласить
-                            </button>
-                            <button type="button" onclick="updateAppStatus(${app.id}, 'rejected')" class="btn-ghost-orange px-3 py-1.5 rounded-xl text-xs font-semibold cursor-pointer">
-                                Отказ
-                            </button>
-                        </div>
+                        ${app.skills ? `<p class="text-xs text-zinc-500" style="margin-bottom: 6px;">Навыки: ${escapeHtml(app.skills)}</p>` : ''}
+                        ${actionsHtml}
                     </div>
                 `;
             }).join("");
         }
 
-        // 3. Обновление статуса отклика студента
-        async function updateAppStatus(appId, newStatus) {
+        // 3а. Приглашение студента (статус -> invited, кнопки исчезают)
+        async function inviteCandidate(appId, btn) {
+            if (btn) btn.disabled = true;
+
             const { error } = await db
                 .from('applications')
-                .update({ status: newStatus })
+                .update({ status: 'invited' })
                 .eq('id', appId);
 
             if (error) {
+                if (btn) btn.disabled = false;
                 showToast("Ошибка обновления статуса: " + error.message);
                 return;
             }
 
-            showToast(newStatus === 'invited' ? "Студент приглашён на созвон!" : "Статус отклика обновлен");
+            showToast("Студент приглашён на созвон!");
+            loadCompanyApplications();
+        }
+
+        // 3б. Отклонение с удалением заявки из базы
+        async function rejectAndDeleteApp(appId, btn) {
+            if (!confirm("Отклонить отклик и удалить заявку?")) return;
+            if (btn) btn.disabled = true;
+
+            const { error } = await db
+                .from('applications')
+                .delete()
+                .eq('id', appId);
+
+            if (error) {
+                if (btn) btn.disabled = false;
+                showToast("Ошибка при удалении отклика: " + error.message);
+                return;
+            }
+
+            showToast("Заявка отклонена и удалена");
             loadCompanyApplications();
         }
 
